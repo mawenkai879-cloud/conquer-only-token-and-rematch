@@ -1,0 +1,1409 @@
+2026-03-21 16:38:20,618 CONQUER INFO: Using 4 GPUs
+2026-03-21 16:38:20,619 CONQUER INFO: Namespace(ccl_weight=0.0
+ rematch_weight=0.5
+ noisy_rate=0.0
+ noisy_file=''
+ tau=0.015
+ select_ratio=0.3
+ margin=0.1
+ local_rank=0
+ name='CONQUER_Flickr30k_wo_CCL'
+ output_dir='run_logs_flickr30k_ablation/Flickr30k/20260321_163820_CONQUER_Flickr30k_wo_CCL_TAL+sr0.3_tau0.015_margin0.1'
+ log_period=100
+ eval_period=1
+ val_dataset='test'
+ resume=False
+ resume_ckpt_file=''
+ pretrain_choice='ViT-B/16'
+ temperature=0.02
+ img_aug=True
+ txt_aug=True
+ cmt_depth=4
+ masked_token_rate=0.8
+ masked_token_unchanged_rate=0.1
+ lr_factor=5.0
+ loss_names='TAL+sr0.3_tau0.015_margin0.1'
+ img_size=(384
+ 128)
+ stride_size=16
+ text_length=77
+ vocab_size=49408
+ optimizer='Adam'
+ lr=1e-05
+ bias_lr_factor=2.0
+ momentum=0.9
+ weight_decay=4e-05
+ weight_decay_bias=0.0
+ alpha=0.9
+ beta=0.999
+ num_epoch=60
+ milestones=(20
+ 50)
+ gamma=0.1
+ warmup_factor=0.1
+ warmup_epochs=5
+ warmup_method='linear'
+ lrscheduler='cosine'
+ target_lr=0
+ power=0.9
+ dataset_name='Flickr30k'
+ coco_eval_mode='5k'
+ sampler='random'
+ num_instance=4
+ root_dir='/mnt/mawk/CONQUER-main/data'
+ batch_size=256
+ test_batch_size=512
+ num_workers=8
+ training=True
+ distributed=True)
+2026-03-21 16:38:22,114 CONQUER.dataset INFO: => Flickr30k Images and Captions are loaded
+2026-03-21 16:38:22,114 CONQUER.dataset INFO: Flickr30k Dataset statistics:
+2026-03-21 16:38:22,115 CONQUER.dataset INFO: 
++--------+-------+--------+----------+
+| subset |  ids  | images | captions |
++--------+-------+--------+----------+
+| train  | 29000 | 29000  |  145000  |
+|  test  |  1014 |  1014  |   5070   |
+|  val   |  1014 |  1014  |   5070   |
++--------+-------+--------+----------+
+2026-03-21 16:38:25,267 CONQUER INFO: Total params: 153M
+2026-03-21 16:38:25,684 CONQUER.train INFO: start training
+2026-03-21 16:38:33,333 CONQUER.train INFO: compute loss batch 0
+2026-03-21 16:39:07,538 CONQUER.train INFO: compute loss batch 100
+2026-03-21 16:39:44,727 CONQUER.train INFO: compute loss batch 200
+2026-03-21 16:40:21,032 CONQUER.train INFO: compute loss batch 300
+2026-03-21 16:40:58,828 CONQUER.train INFO: compute loss batch 400
+2026-03-21 16:41:38,428 CONQUER.train INFO: compute loss batch 500
+2026-03-21 16:42:01,746 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 16:42:49,217 CONQUER.train INFO: Epoch[1] Iteration[100/566], loss: 17.7709, bge_loss: 6.1584, tse_loss: 11.4535, main_loss: 16.0086, loss_ccl: 1.9069, loss_rematch: 0.3906, Base Lr: 1.00e-06
+2026-03-21 16:43:26,830 CONQUER.train INFO: Epoch[1] Iteration[200/566], loss: 16.1400, bge_loss: 5.5135, tse_loss: 10.4394, main_loss: 16.9133, loss_ccl: 1.8609, loss_rematch: 0.4328, Base Lr: 1.00e-06
+2026-03-21 16:44:05,025 CONQUER.train INFO: Epoch[1] Iteration[300/566], loss: 14.9554, bge_loss: 5.1129, tse_loss: 9.6341, main_loss: 12.2068, loss_ccl: 1.8501, loss_rematch: 0.4693, Base Lr: 1.00e-06
+2026-03-21 16:44:42,530 CONQUER.train INFO: Epoch[1] Iteration[400/566], loss: 13.9725, bge_loss: 4.8075, tse_loss: 8.9379, main_loss: 12.8657, loss_ccl: 1.8241, loss_rematch: 0.4432, Base Lr: 1.00e-06
+2026-03-21 16:45:20,671 CONQUER.train INFO: Epoch[1] Iteration[500/566], loss: 13.1974, bge_loss: 4.5896, tse_loss: 8.3684, main_loss: 8.7945, loss_ccl: 1.7890, loss_rematch: 0.5643, Base Lr: 1.00e-06
+2026-03-21 16:45:44,142 CONQUER.train INFO: Epoch 1 done. Time per batch: 0.775[s] Speed: 82.6[samples/s]
+2026-03-21 16:45:44,142 CONQUER.train INFO: Validation Results - Epoch: 1
+2026-03-21 16:46:26,126 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 60.65 | 85.17 | 91.85 | 71.58 | 71.58 | 237.67258 |
+|     i2t     | 81.56 | 95.66 | 98.32 | 66.57 | 40.98 | 275.54242 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 16:46:42,523 CONQUER.train INFO: compute loss batch 0
+2026-03-21 16:47:23,040 CONQUER.train INFO: compute loss batch 100
+2026-03-21 16:48:03,523 CONQUER.train INFO: compute loss batch 200
+2026-03-21 16:48:45,337 CONQUER.train INFO: compute loss batch 300
+2026-03-21 16:49:16,636 CONQUER.train INFO: compute loss batch 400
+2026-03-21 16:49:26,420 CONQUER.train INFO: compute loss batch 500
+2026-03-21 16:49:32,384 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 16:50:20,147 CONQUER.train INFO: Epoch[2] Iteration[100/566], loss: 8.7657, bge_loss: 3.2768, tse_loss: 5.1119, main_loss: 7.5201, loss_ccl: 1.6894, loss_rematch: 0.8103, Base Lr: 2.80e-06
+2026-03-21 16:50:59,979 CONQUER.train INFO: Epoch[2] Iteration[200/566], loss: 8.1639, bge_loss: 3.0174, tse_loss: 4.7430, main_loss: 9.3127, loss_ccl: 1.6740, loss_rematch: 1.0788, Base Lr: 2.80e-06
+2026-03-21 16:51:39,683 CONQUER.train INFO: Epoch[2] Iteration[300/566], loss: 7.8570, bge_loss: 2.9073, tse_loss: 4.5321, main_loss: 6.4601, loss_ccl: 1.6435, loss_rematch: 0.8405, Base Lr: 2.80e-06
+2026-03-21 16:52:19,685 CONQUER.train INFO: Epoch[2] Iteration[400/566], loss: 7.6248, bge_loss: 2.8243, tse_loss: 4.3737, main_loss: 6.3322, loss_ccl: 1.6075, loss_rematch: 1.1266, Base Lr: 2.80e-06
+2026-03-21 16:52:59,344 CONQUER.train INFO: Epoch[2] Iteration[500/566], loss: 7.3988, bge_loss: 2.7447, tse_loss: 4.2172, main_loss: 6.1972, loss_ccl: 1.5596, loss_rematch: 0.6531, Base Lr: 2.80e-06
+2026-03-21 16:53:24,111 CONQUER.train INFO: Epoch 2 done. Time per batch: 0.727[s] Speed: 88.1[samples/s]
+2026-03-21 16:53:24,112 CONQUER.train INFO: Validation Results - Epoch: 2
+2026-03-21 16:54:02,224 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |   rSum   |
++-------------+-------+-------+-------+-------+-------+----------+
+| CONQUER-t2i | 67.81 | 89.94 | 94.50 | 77.50 | 77.50 | 252.2485 |
+|     i2t     | 85.50 | 97.04 | 98.62 | 72.99 | 49.08 | 281.1637 |
++-------------+-------+-------+-------+-------+-------+----------+
+2026-03-21 16:54:19,128 CONQUER.train INFO: compute loss batch 0
+2026-03-21 16:55:00,331 CONQUER.train INFO: compute loss batch 100
+2026-03-21 16:55:40,739 CONQUER.train INFO: compute loss batch 200
+2026-03-21 16:56:23,134 CONQUER.train INFO: compute loss batch 300
+2026-03-21 16:57:01,134 CONQUER.train INFO: compute loss batch 400
+2026-03-21 16:57:20,637 CONQUER.train INFO: compute loss batch 500
+2026-03-21 16:57:27,046 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 16:58:16,679 CONQUER.train INFO: Epoch[3] Iteration[100/566], loss: 6.9996, bge_loss: 2.6987, tse_loss: 3.8195, main_loss: 3.5920, loss_ccl: 1.5449, loss_rematch: 1.2170, Base Lr: 4.60e-06
+2026-03-21 16:58:58,727 CONQUER.train INFO: Epoch[3] Iteration[200/566], loss: 6.7702, bge_loss: 2.5742, tse_loss: 3.7117, main_loss: 6.0822, loss_ccl: 1.4243, loss_rematch: 1.1731, Base Lr: 4.60e-06
+2026-03-21 16:59:40,218 CONQUER.train INFO: Epoch[3] Iteration[300/566], loss: 6.6688, bge_loss: 2.5421, tse_loss: 3.6511, main_loss: 8.8976, loss_ccl: 1.5070, loss_rematch: 0.8144, Base Lr: 4.60e-06
+2026-03-21 17:00:21,633 CONQUER.train INFO: Epoch[3] Iteration[400/566], loss: 6.6260, bge_loss: 2.5279, tse_loss: 3.6199, main_loss: 5.3875, loss_ccl: 1.4801, loss_rematch: 1.0150, Base Lr: 4.60e-06
+2026-03-21 17:01:03,174 CONQUER.train INFO: Epoch[3] Iteration[500/566], loss: 6.4929, bge_loss: 2.4804, tse_loss: 3.5335, main_loss: 7.2323, loss_ccl: 1.4217, loss_rematch: 1.1066, Base Lr: 4.60e-06
+2026-03-21 17:01:28,848 CONQUER.train INFO: Epoch 3 done. Time per batch: 0.777[s] Speed: 82.3[samples/s]
+2026-03-21 17:01:28,848 CONQUER.train INFO: Validation Results - Epoch: 3
+2026-03-21 17:02:07,239 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 71.48 | 91.50 | 95.25 | 80.25 | 80.25 | 258.22485 |
+|     i2t     | 86.49 | 97.73 | 99.21 | 75.11 | 52.71 | 283.43195 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 17:02:24,635 CONQUER.train INFO: compute loss batch 0
+2026-03-21 17:03:07,636 CONQUER.train INFO: compute loss batch 100
+2026-03-21 17:03:49,828 CONQUER.train INFO: compute loss batch 200
+2026-03-21 17:04:30,327 CONQUER.train INFO: compute loss batch 300
+2026-03-21 17:05:08,919 CONQUER.train INFO: compute loss batch 400
+2026-03-21 17:05:24,236 CONQUER.train INFO: compute loss batch 500
+2026-03-21 17:05:30,789 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 17:06:20,472 CONQUER.train INFO: Epoch[4] Iteration[100/566], loss: 5.6246, bge_loss: 2.1386, tse_loss: 3.0082, main_loss: 7.6238, loss_ccl: 1.4577, loss_rematch: 1.1115, Base Lr: 6.40e-06
+2026-03-21 17:07:02,435 CONQUER.train INFO: Epoch[4] Iteration[200/566], loss: 5.4966, bge_loss: 2.0626, tse_loss: 2.9500, main_loss: 5.2530, loss_ccl: 1.4225, loss_rematch: 0.9527, Base Lr: 6.40e-06
+2026-03-21 17:07:43,436 CONQUER.train INFO: Epoch[4] Iteration[300/566], loss: 5.5523, bge_loss: 2.1030, tse_loss: 2.9759, main_loss: 3.8190, loss_ccl: 1.4538, loss_rematch: 0.8151, Base Lr: 6.40e-06
+2026-03-21 17:08:24,723 CONQUER.train INFO: Epoch[4] Iteration[400/566], loss: 5.5481, bge_loss: 2.1055, tse_loss: 2.9756, main_loss: 3.3710, loss_ccl: 1.3697, loss_rematch: 1.0841, Base Lr: 6.40e-06
+2026-03-21 17:09:05,918 CONQUER.train INFO: Epoch[4] Iteration[500/566], loss: 5.5262, bge_loss: 2.0935, tse_loss: 2.9632, main_loss: 5.5796, loss_ccl: 1.3423, loss_rematch: 0.8656, Base Lr: 6.40e-06
+2026-03-21 17:09:31,496 CONQUER.train INFO: Epoch 4 done. Time per batch: 0.773[s] Speed: 82.8[samples/s]
+2026-03-21 17:09:31,497 CONQUER.train INFO: Validation Results - Epoch: 4
+2026-03-21 17:10:08,637 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 72.41 | 91.91 | 95.35 | 80.89 | 80.89 | 259.66467 |
+|     i2t     | 87.97 | 97.93 | 99.01 | 75.89 | 53.63 | 284.91125 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 17:10:23,829 CONQUER.train INFO: compute loss batch 0
+2026-03-21 17:11:06,031 CONQUER.train INFO: compute loss batch 100
+2026-03-21 17:11:48,226 CONQUER.train INFO: compute loss batch 200
+2026-03-21 17:12:29,834 CONQUER.train INFO: compute loss batch 300
+2026-03-21 17:13:11,833 CONQUER.train INFO: compute loss batch 400
+2026-03-21 17:13:23,837 CONQUER.train INFO: compute loss batch 500
+2026-03-21 17:13:30,067 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 17:14:19,728 CONQUER.train INFO: Epoch[5] Iteration[100/566], loss: 5.1917, bge_loss: 1.9819, tse_loss: 2.7488, main_loss: 3.4114, loss_ccl: 1.3266, loss_rematch: 0.9568, Base Lr: 8.20e-06
+2026-03-21 17:15:01,124 CONQUER.train INFO: Epoch[5] Iteration[200/566], loss: 5.2093, bge_loss: 1.9838, tse_loss: 2.7692, main_loss: 6.3527, loss_ccl: 1.3298, loss_rematch: 1.2480, Base Lr: 8.20e-06
+2026-03-21 17:15:42,245 CONQUER.train INFO: Epoch[5] Iteration[300/566], loss: 5.2572, bge_loss: 1.9983, tse_loss: 2.8113, main_loss: 4.3783, loss_ccl: 1.3152, loss_rematch: 0.7532, Base Lr: 8.20e-06
+2026-03-21 17:16:23,324 CONQUER.train INFO: Epoch[5] Iteration[400/566], loss: 5.2776, bge_loss: 2.0100, tse_loss: 2.8201, main_loss: 5.6988, loss_ccl: 1.3993, loss_rematch: 0.9927, Base Lr: 8.20e-06
+2026-03-21 17:17:03,964 CONQUER.train INFO: Epoch[5] Iteration[500/566], loss: 5.2437, bge_loss: 2.0001, tse_loss: 2.7980, main_loss: 6.6807, loss_ccl: 1.2667, loss_rematch: 0.6452, Base Lr: 8.20e-06
+2026-03-21 17:17:29,522 CONQUER.train INFO: Epoch 5 done. Time per batch: 0.768[s] Speed: 83.4[samples/s]
+2026-03-21 17:17:29,523 CONQUER.train INFO: Validation Results - Epoch: 5
+2026-03-21 17:18:08,924 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 74.08 | 92.13 | 95.74 | 82.06 | 82.06 | 261.95267 |
+|     i2t     | 87.97 | 98.13 | 99.41 | 77.00 | 54.75 | 285.50296 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 17:18:26,835 CONQUER.train INFO: compute loss batch 0
+2026-03-21 17:19:08,719 CONQUER.train INFO: compute loss batch 100
+2026-03-21 17:19:51,242 CONQUER.train INFO: compute loss batch 200
+2026-03-21 17:20:36,121 CONQUER.train INFO: compute loss batch 300
+2026-03-21 17:21:13,232 CONQUER.train INFO: compute loss batch 400
+2026-03-21 17:21:23,745 CONQUER.train INFO: compute loss batch 500
+2026-03-21 17:21:30,088 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 17:22:20,060 CONQUER.train INFO: Epoch[6] Iteration[100/566], loss: 5.0426, bge_loss: 1.9127, tse_loss: 2.6881, main_loss: 3.2134, loss_ccl: 1.2620, loss_rematch: 1.2133, Base Lr: 1.00e-05
+2026-03-21 17:23:01,332 CONQUER.train INFO: Epoch[6] Iteration[200/566], loss: 5.0765, bge_loss: 1.9431, tse_loss: 2.6943, main_loss: 4.4994, loss_ccl: 1.2121, loss_rematch: 0.7818, Base Lr: 1.00e-05
+2026-03-21 17:23:42,830 CONQUER.train INFO: Epoch[6] Iteration[300/566], loss: 5.1499, bge_loss: 1.9816, tse_loss: 2.7340, main_loss: 2.1631, loss_ccl: 1.2517, loss_rematch: 1.3488, Base Lr: 1.00e-05
+2026-03-21 17:24:23,438 CONQUER.train INFO: Epoch[6] Iteration[400/566], loss: 5.0637, bge_loss: 1.9451, tse_loss: 2.6825, main_loss: 5.8807, loss_ccl: 1.3244, loss_rematch: 1.1225, Base Lr: 1.00e-05
+2026-03-21 17:25:04,579 CONQUER.train INFO: Epoch[6] Iteration[500/566], loss: 5.0220, bge_loss: 1.9296, tse_loss: 2.6547, main_loss: 2.3724, loss_ccl: 1.2267, loss_rematch: 0.9535, Base Lr: 1.00e-05
+2026-03-21 17:25:29,869 CONQUER.train INFO: Epoch 6 done. Time per batch: 0.766[s] Speed: 83.5[samples/s]
+2026-03-21 17:25:29,869 CONQUER.train INFO: Validation Results - Epoch: 6
+2026-03-21 17:26:08,939 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |   rSum   |
++-------------+-------+-------+-------+-------+-------+----------+
+| CONQUER-t2i | 73.49 | 91.99 | 95.76 | 81.73 | 81.73 | 261.2426 |
+|     i2t     | 89.15 | 97.83 | 98.82 | 76.88 | 54.13 | 285.7988 |
++-------------+-------+-------+-------+-------+-------+----------+
+2026-03-21 17:26:20,241 CONQUER.train INFO: compute loss batch 0
+2026-03-21 17:27:02,524 CONQUER.train INFO: compute loss batch 100
+2026-03-21 17:27:46,235 CONQUER.train INFO: compute loss batch 200
+2026-03-21 17:28:28,029 CONQUER.train INFO: compute loss batch 300
+2026-03-21 17:29:09,947 CONQUER.train INFO: compute loss batch 400
+2026-03-21 17:29:23,360 CONQUER.train INFO: compute loss batch 500
+2026-03-21 17:29:29,774 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 17:30:19,278 CONQUER.train INFO: Epoch[7] Iteration[100/566], loss: 4.7151, bge_loss: 1.8293, tse_loss: 2.4473, main_loss: 4.2436, loss_ccl: 1.2946, loss_rematch: 1.1004, Base Lr: 9.99e-06
+2026-03-21 17:31:00,873 CONQUER.train INFO: Epoch[7] Iteration[200/566], loss: 4.6555, bge_loss: 1.7966, tse_loss: 2.4135, main_loss: 5.4052, loss_ccl: 1.2195, loss_rematch: 1.1249, Base Lr: 9.99e-06
+2026-03-21 17:31:42,146 CONQUER.train INFO: Epoch[7] Iteration[300/566], loss: 4.5979, bge_loss: 1.7798, tse_loss: 2.3976, main_loss: 3.1487, loss_ccl: 1.2430, loss_rematch: 1.1111, Base Lr: 9.99e-06
+2026-03-21 17:32:23,481 CONQUER.train INFO: Epoch[7] Iteration[400/566], loss: 4.5540, bge_loss: 1.7619, tse_loss: 2.3720, main_loss: 5.7598, loss_ccl: 1.2113, loss_rematch: 0.4834, Base Lr: 9.99e-06
+2026-03-21 17:33:04,371 CONQUER.train INFO: Epoch[7] Iteration[500/566], loss: 4.4899, bge_loss: 1.7325, tse_loss: 2.3394, main_loss: 2.4084, loss_ccl: 1.1539, loss_rematch: 0.6564, Base Lr: 9.99e-06
+2026-03-21 17:33:29,736 CONQUER.train INFO: Epoch 7 done. Time per batch: 0.778[s] Speed: 82.2[samples/s]
+2026-03-21 17:33:29,736 CONQUER.train INFO: Validation Results - Epoch: 7
+2026-03-21 17:34:07,920 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 73.93 | 92.37 | 95.64 | 81.97 | 81.97 | 261.93292 |
+|     i2t     | 89.25 | 98.22 | 99.41 | 77.01 | 54.46 | 286.88364 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 17:34:18,221 CONQUER.train INFO: compute loss batch 0
+2026-03-21 17:35:00,631 CONQUER.train INFO: compute loss batch 100
+2026-03-21 17:35:41,919 CONQUER.train INFO: compute loss batch 200
+2026-03-21 17:36:25,635 CONQUER.train INFO: compute loss batch 300
+2026-03-21 17:37:07,322 CONQUER.train INFO: compute loss batch 400
+2026-03-21 17:37:23,938 CONQUER.train INFO: compute loss batch 500
+2026-03-21 17:37:30,317 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 17:38:20,177 CONQUER.train INFO: Epoch[8] Iteration[100/566], loss: 4.3171, bge_loss: 1.6584, tse_loss: 2.1955, main_loss: 3.8682, loss_ccl: 1.1583, loss_rematch: 0.9542, Base Lr: 9.97e-06
+2026-03-21 17:39:01,519 CONQUER.train INFO: Epoch[8] Iteration[200/566], loss: 4.1391, bge_loss: 1.5854, tse_loss: 2.1246, main_loss: 2.7834, loss_ccl: 1.1172, loss_rematch: 0.9390, Base Lr: 9.97e-06
+2026-03-21 17:39:42,741 CONQUER.train INFO: Epoch[8] Iteration[300/566], loss: 4.1660, bge_loss: 1.6015, tse_loss: 2.1468, main_loss: 4.8502, loss_ccl: 1.2376, loss_rematch: 0.9501, Base Lr: 9.97e-06
+2026-03-21 17:40:23,671 CONQUER.train INFO: Epoch[8] Iteration[400/566], loss: 4.1398, bge_loss: 1.6021, tse_loss: 2.1296, main_loss: 5.4320, loss_ccl: 1.2276, loss_rematch: 0.6533, Base Lr: 9.97e-06
+2026-03-21 17:41:04,533 CONQUER.train INFO: Epoch[8] Iteration[500/566], loss: 4.1378, bge_loss: 1.6076, tse_loss: 2.1277, main_loss: 2.6319, loss_ccl: 1.1363, loss_rematch: 0.5926, Base Lr: 9.97e-06
+2026-03-21 17:41:29,767 CONQUER.train INFO: Epoch 8 done. Time per batch: 0.780[s] Speed: 82.0[samples/s]
+2026-03-21 17:41:29,768 CONQUER.train INFO: Validation Results - Epoch: 8
+2026-03-21 17:42:09,038 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 74.24 | 92.78 | 96.11 | 82.33 | 82.33 |  263.1361 |
+|     i2t     | 89.25 | 98.13 | 99.21 | 77.12 | 54.70 | 286.58777 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 17:42:25,629 CONQUER.train INFO: compute loss batch 0
+2026-03-21 17:43:07,335 CONQUER.train INFO: compute loss batch 100
+2026-03-21 17:43:50,934 CONQUER.train INFO: compute loss batch 200
+2026-03-21 17:44:31,941 CONQUER.train INFO: compute loss batch 300
+2026-03-21 17:45:10,642 CONQUER.train INFO: compute loss batch 400
+2026-03-21 17:45:21,852 CONQUER.train INFO: compute loss batch 500
+2026-03-21 17:45:28,467 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 17:46:18,027 CONQUER.train INFO: Epoch[9] Iteration[100/566], loss: 4.1850, bge_loss: 1.6525, tse_loss: 2.1576, main_loss: 3.3168, loss_ccl: 1.1219, loss_rematch: 0.9901, Base Lr: 9.93e-06
+2026-03-21 17:46:59,962 CONQUER.train INFO: Epoch[9] Iteration[200/566], loss: 4.0831, bge_loss: 1.5969, tse_loss: 2.1153, main_loss: 2.8063, loss_ccl: 1.0870, loss_rematch: 0.6740, Base Lr: 9.93e-06
+2026-03-21 17:47:41,142 CONQUER.train INFO: Epoch[9] Iteration[300/566], loss: 4.0104, bge_loss: 1.5730, tse_loss: 2.0673, main_loss: 2.7904, loss_ccl: 1.0995, loss_rematch: 1.0426, Base Lr: 9.93e-06
+2026-03-21 17:48:22,380 CONQUER.train INFO: Epoch[9] Iteration[400/566], loss: 4.0108, bge_loss: 1.5696, tse_loss: 2.0739, main_loss: 3.4895, loss_ccl: 1.2480, loss_rematch: 0.9904, Base Lr: 9.93e-06
+2026-03-21 17:49:02,648 CONQUER.train INFO: Epoch[9] Iteration[500/566], loss: 3.9658, bge_loss: 1.5542, tse_loss: 2.0414, main_loss: 1.7312, loss_ccl: 1.0825, loss_rematch: 0.6173, Base Lr: 9.93e-06
+2026-03-21 17:49:28,329 CONQUER.train INFO: Epoch 9 done. Time per batch: 0.764[s] Speed: 83.8[samples/s]
+2026-03-21 17:49:28,330 CONQUER.train INFO: Validation Results - Epoch: 9
+2026-03-21 17:50:07,037 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 74.60 | 92.62 | 95.96 | 82.54 | 82.54 | 263.17554 |
+|     i2t     | 88.95 | 97.83 | 99.01 | 77.27 | 55.07 | 285.79883 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 17:50:22,836 CONQUER.train INFO: compute loss batch 0
+2026-03-21 17:51:05,323 CONQUER.train INFO: compute loss batch 100
+2026-03-21 17:51:47,241 CONQUER.train INFO: compute loss batch 200
+2026-03-21 17:52:31,338 CONQUER.train INFO: compute loss batch 300
+2026-03-21 17:53:10,840 CONQUER.train INFO: compute loss batch 400
+2026-03-21 17:53:21,922 CONQUER.train INFO: compute loss batch 500
+2026-03-21 17:53:28,268 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 17:54:18,252 CONQUER.train INFO: Epoch[10] Iteration[100/566], loss: 3.7522, bge_loss: 1.4502, tse_loss: 1.9222, main_loss: 3.0581, loss_ccl: 1.0988, loss_rematch: 1.0666, Base Lr: 9.87e-06
+2026-03-21 17:54:59,850 CONQUER.train INFO: Epoch[10] Iteration[200/566], loss: 3.7379, bge_loss: 1.4620, tse_loss: 1.9132, main_loss: 3.1855, loss_ccl: 1.0923, loss_rematch: 0.7078, Base Lr: 9.87e-06
+2026-03-21 17:55:41,434 CONQUER.train INFO: Epoch[10] Iteration[300/566], loss: 3.6927, bge_loss: 1.4509, tse_loss: 1.8796, main_loss: 2.0257, loss_ccl: 1.1260, loss_rematch: 0.6602, Base Lr: 9.87e-06
+2026-03-21 17:56:22,978 CONQUER.train INFO: Epoch[10] Iteration[400/566], loss: 3.6981, bge_loss: 1.4620, tse_loss: 1.8811, main_loss: 4.5524, loss_ccl: 1.2064, loss_rematch: 0.9508, Base Lr: 9.87e-06
+2026-03-21 17:57:04,640 CONQUER.train INFO: Epoch[10] Iteration[500/566], loss: 3.6618, bge_loss: 1.4484, tse_loss: 1.8568, main_loss: 3.8245, loss_ccl: 1.1082, loss_rematch: 1.1260, Base Lr: 9.87e-06
+2026-03-21 17:57:30,250 CONQUER.train INFO: Epoch 10 done. Time per batch: 0.771[s] Speed: 83.0[samples/s]
+2026-03-21 17:57:30,251 CONQUER.train INFO: Validation Results - Epoch: 10
+2026-03-21 17:58:08,533 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 74.44 | 92.58 | 95.70 | 82.38 | 82.38 |  262.7219 |
+|     i2t     | 88.66 | 97.83 | 98.92 | 77.06 | 54.83 | 285.40436 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 17:58:18,122 CONQUER.train INFO: compute loss batch 0
+2026-03-21 17:59:02,235 CONQUER.train INFO: compute loss batch 100
+2026-03-21 17:59:45,824 CONQUER.train INFO: compute loss batch 200
+2026-03-21 18:00:27,929 CONQUER.train INFO: compute loss batch 300
+2026-03-21 18:01:09,741 CONQUER.train INFO: compute loss batch 400
+2026-03-21 18:01:25,977 CONQUER.train INFO: compute loss batch 500
+2026-03-21 18:01:32,539 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 18:02:23,036 CONQUER.train INFO: Epoch[11] Iteration[100/566], loss: 3.5348, bge_loss: 1.3755, tse_loss: 1.8212, main_loss: 4.2865, loss_ccl: 1.1415, loss_rematch: 0.8561, Base Lr: 9.80e-06
+2026-03-21 18:03:05,038 CONQUER.train INFO: Epoch[11] Iteration[200/566], loss: 3.4793, bge_loss: 1.3693, tse_loss: 1.7720, main_loss: 1.6951, loss_ccl: 1.0517, loss_rematch: 0.8016, Base Lr: 9.80e-06
+2026-03-21 18:03:47,338 CONQUER.train INFO: Epoch[11] Iteration[300/566], loss: 3.5572, bge_loss: 1.4167, tse_loss: 1.8149, main_loss: 4.5482, loss_ccl: 1.1948, loss_rematch: 1.0647, Base Lr: 9.80e-06
+2026-03-21 18:04:29,136 CONQUER.train INFO: Epoch[11] Iteration[400/566], loss: 3.5507, bge_loss: 1.4180, tse_loss: 1.8107, main_loss: 3.8422, loss_ccl: 1.1482, loss_rematch: 1.0550, Base Lr: 9.80e-06
+2026-03-21 18:05:11,145 CONQUER.train INFO: Epoch[11] Iteration[500/566], loss: 3.5338, bge_loss: 1.4146, tse_loss: 1.7909, main_loss: 2.7406, loss_ccl: 1.0675, loss_rematch: 0.8658, Base Lr: 9.80e-06
+2026-03-21 18:05:37,282 CONQUER.train INFO: Epoch 11 done. Time per batch: 0.793[s] Speed: 80.8[samples/s]
+2026-03-21 18:05:37,282 CONQUER.train INFO: Validation Results - Epoch: 11
+2026-03-21 18:06:16,925 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 74.62 | 92.54 | 96.02 | 82.54 | 82.54 | 263.17554 |
+|     i2t     | 88.46 | 97.44 | 98.82 | 77.42 | 55.66 |  284.714  |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 18:06:31,823 CONQUER.train INFO: compute loss batch 0
+2026-03-21 18:07:15,231 CONQUER.train INFO: compute loss batch 100
+2026-03-21 18:07:56,736 CONQUER.train INFO: compute loss batch 200
+2026-03-21 18:08:39,129 CONQUER.train INFO: compute loss batch 300
+2026-03-21 18:09:20,840 CONQUER.train INFO: compute loss batch 400
+2026-03-21 18:09:34,341 CONQUER.train INFO: compute loss batch 500
+2026-03-21 18:09:40,862 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 18:10:31,369 CONQUER.train INFO: Epoch[12] Iteration[100/566], loss: 3.3482, bge_loss: 1.3804, tse_loss: 1.6566, main_loss: 3.7991, loss_ccl: 1.1389, loss_rematch: 0.7117, Base Lr: 9.71e-06
+2026-03-21 18:11:13,825 CONQUER.train INFO: Epoch[12] Iteration[200/566], loss: 3.4072, bge_loss: 1.3807, tse_loss: 1.7117, main_loss: 0.5467, loss_ccl: 1.0248, loss_rematch: 0.9287, Base Lr: 9.71e-06
+2026-03-21 18:11:55,717 CONQUER.train INFO: Epoch[12] Iteration[300/566], loss: 3.3184, bge_loss: 1.3443, tse_loss: 1.6612, main_loss: 2.8187, loss_ccl: 1.0731, loss_rematch: 1.0644, Base Lr: 9.71e-06
+2026-03-21 18:12:37,444 CONQUER.train INFO: Epoch[12] Iteration[400/566], loss: 3.3187, bge_loss: 1.3439, tse_loss: 1.6648, main_loss: 3.9237, loss_ccl: 1.1698, loss_rematch: 0.3173, Base Lr: 9.71e-06
+2026-03-21 18:13:19,126 CONQUER.train INFO: Epoch[12] Iteration[500/566], loss: 3.3044, bge_loss: 1.3446, tse_loss: 1.6502, main_loss: 1.8482, loss_ccl: 1.0729, loss_rematch: 0.5099, Base Lr: 9.71e-06
+2026-03-21 18:13:45,181 CONQUER.train INFO: Epoch 12 done. Time per batch: 0.783[s] Speed: 81.8[samples/s]
+2026-03-21 18:13:45,181 CONQUER.train INFO: Validation Results - Epoch: 12
+2026-03-21 18:14:25,320 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 74.91 | 93.12 | 96.11 | 82.89 | 82.89 | 264.14203 |
+|     i2t     | 88.66 | 98.03 | 99.41 | 77.92 | 56.43 |  286.0947 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 18:14:41,626 CONQUER.train INFO: compute loss batch 0
+2026-03-21 18:15:25,523 CONQUER.train INFO: compute loss batch 100
+2026-03-21 18:16:07,841 CONQUER.train INFO: compute loss batch 200
+2026-03-21 18:16:49,928 CONQUER.train INFO: compute loss batch 300
+2026-03-21 18:17:28,544 CONQUER.train INFO: compute loss batch 400
+2026-03-21 18:17:41,031 CONQUER.train INFO: compute loss batch 500
+2026-03-21 18:17:47,424 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 18:18:37,967 CONQUER.train INFO: Epoch[13] Iteration[100/566], loss: 3.4019, bge_loss: 1.3899, tse_loss: 1.6957, main_loss: 3.5883, loss_ccl: 1.0728, loss_rematch: 0.9306, Base Lr: 9.61e-06
+2026-03-21 18:19:20,161 CONQUER.train INFO: Epoch[13] Iteration[200/566], loss: 3.3530, bge_loss: 1.3757, tse_loss: 1.6679, main_loss: 1.9744, loss_ccl: 1.0239, loss_rematch: 1.5606, Base Lr: 9.61e-06
+2026-03-21 18:20:01,945 CONQUER.train INFO: Epoch[13] Iteration[300/566], loss: 3.3983, bge_loss: 1.3980, tse_loss: 1.6975, main_loss: 2.8146, loss_ccl: 1.1772, loss_rematch: 0.5546, Base Lr: 9.61e-06
+2026-03-21 18:20:44,080 CONQUER.train INFO: Epoch[13] Iteration[400/566], loss: 3.3636, bge_loss: 1.3801, tse_loss: 1.6873, main_loss: 3.9341, loss_ccl: 1.1864, loss_rematch: 0.4978, Base Lr: 9.61e-06
+2026-03-21 18:21:25,973 CONQUER.train INFO: Epoch[13] Iteration[500/566], loss: 3.3547, bge_loss: 1.3804, tse_loss: 1.6764, main_loss: 4.7815, loss_ccl: 1.1615, loss_rematch: 1.1039, Base Lr: 9.61e-06
+2026-03-21 18:21:51,805 CONQUER.train INFO: Epoch 13 done. Time per batch: 0.777[s] Speed: 82.3[samples/s]
+2026-03-21 18:21:51,805 CONQUER.train INFO: Validation Results - Epoch: 13
+2026-03-21 18:22:31,042 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 75.05 | 92.80 | 96.07 | 82.96 | 82.96 | 263.92505 |
+|     i2t     | 89.84 | 97.93 | 99.21 | 78.12 | 56.05 | 286.98224 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 18:22:48,430 CONQUER.train INFO: compute loss batch 0
+2026-03-21 18:23:30,433 CONQUER.train INFO: compute loss batch 100
+2026-03-21 18:24:10,124 CONQUER.train INFO: compute loss batch 200
+2026-03-21 18:24:53,930 CONQUER.train INFO: compute loss batch 300
+2026-03-21 18:25:36,749 CONQUER.train INFO: compute loss batch 400
+2026-03-21 18:25:47,531 CONQUER.train INFO: compute loss batch 500
+2026-03-21 18:25:53,903 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 18:26:43,679 CONQUER.train INFO: Epoch[14] Iteration[100/566], loss: 2.8961, bge_loss: 1.1880, tse_loss: 1.4009, main_loss: 0.8987, loss_ccl: 0.9899, loss_rematch: 0.7627, Base Lr: 9.49e-06
+2026-03-21 18:27:25,523 CONQUER.train INFO: Epoch[14] Iteration[200/566], loss: 2.9820, bge_loss: 1.2263, tse_loss: 1.4540, main_loss: 3.2399, loss_ccl: 1.0267, loss_rematch: 0.2683, Base Lr: 9.49e-06
+2026-03-21 18:28:06,972 CONQUER.train INFO: Epoch[14] Iteration[300/566], loss: 2.9281, bge_loss: 1.1967, tse_loss: 1.4311, main_loss: 2.3980, loss_ccl: 1.1284, loss_rematch: 1.1860, Base Lr: 9.49e-06
+2026-03-21 18:28:47,774 CONQUER.train INFO: Epoch[14] Iteration[400/566], loss: 2.9455, bge_loss: 1.2146, tse_loss: 1.4403, main_loss: 4.6269, loss_ccl: 1.1398, loss_rematch: 0.4070, Base Lr: 9.49e-06
+2026-03-21 18:29:29,265 CONQUER.train INFO: Epoch[14] Iteration[500/566], loss: 2.9620, bge_loss: 1.2256, tse_loss: 1.4515, main_loss: 2.6046, loss_ccl: 1.1551, loss_rematch: 0.4663, Base Lr: 9.49e-06
+2026-03-21 18:29:54,997 CONQUER.train INFO: Epoch 14 done. Time per batch: 0.773[s] Speed: 82.8[samples/s]
+2026-03-21 18:29:54,997 CONQUER.train INFO: Validation Results - Epoch: 14
+2026-03-21 18:30:34,224 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 75.50 | 93.27 | 96.37 | 83.34 | 83.34 | 265.14792 |
+|     i2t     | 88.66 | 97.93 | 99.51 | 78.43 | 56.42 | 286.09467 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 18:30:53,223 CONQUER.train INFO: compute loss batch 0
+2026-03-21 18:31:37,027 CONQUER.train INFO: compute loss batch 100
+2026-03-21 18:32:19,928 CONQUER.train INFO: compute loss batch 200
+2026-03-21 18:33:04,338 CONQUER.train INFO: compute loss batch 300
+2026-03-21 18:33:38,935 CONQUER.train INFO: compute loss batch 400
+2026-03-21 18:33:49,751 CONQUER.train INFO: compute loss batch 500
+2026-03-21 18:33:56,136 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 18:34:46,574 CONQUER.train INFO: Epoch[15] Iteration[100/566], loss: 2.9522, bge_loss: 1.2370, tse_loss: 1.4160, main_loss: 3.1660, loss_ccl: 1.1227, loss_rematch: 1.0997, Base Lr: 9.35e-06
+2026-03-21 18:35:28,420 CONQUER.train INFO: Epoch[15] Iteration[200/566], loss: 2.9490, bge_loss: 1.2237, tse_loss: 1.4426, main_loss: 0.8332, loss_ccl: 0.9406, loss_rematch: 0.7430, Base Lr: 9.35e-06
+2026-03-21 18:36:10,359 CONQUER.train INFO: Epoch[15] Iteration[300/566], loss: 2.9949, bge_loss: 1.2394, tse_loss: 1.4764, main_loss: 1.5997, loss_ccl: 1.1071, loss_rematch: 1.1430, Base Lr: 9.35e-06
+2026-03-21 18:36:51,940 CONQUER.train INFO: Epoch[15] Iteration[400/566], loss: 2.9864, bge_loss: 1.2322, tse_loss: 1.4772, main_loss: 2.0622, loss_ccl: 1.0165, loss_rematch: 0.4326, Base Lr: 9.35e-06
+2026-03-21 18:37:33,732 CONQUER.train INFO: Epoch[15] Iteration[500/566], loss: 2.9780, bge_loss: 1.2254, tse_loss: 1.4736, main_loss: 0.7282, loss_ccl: 1.0140, loss_rematch: 0.7532, Base Lr: 9.35e-06
+2026-03-21 18:37:59,088 CONQUER.train INFO: Epoch 15 done. Time per batch: 0.773[s] Speed: 82.8[samples/s]
+2026-03-21 18:37:59,089 CONQUER.train INFO: Validation Results - Epoch: 15
+2026-03-21 18:38:38,528 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 75.33 | 93.08 | 96.45 | 83.19 | 83.19 | 264.85205 |
+|     i2t     | 89.55 | 98.13 | 99.41 | 78.75 | 56.81 | 287.08087 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 18:38:49,032 CONQUER.train INFO: compute loss batch 0
+2026-03-21 18:39:32,824 CONQUER.train INFO: compute loss batch 100
+2026-03-21 18:40:14,937 CONQUER.train INFO: compute loss batch 200
+2026-03-21 18:40:59,332 CONQUER.train INFO: compute loss batch 300
+2026-03-21 18:41:41,324 CONQUER.train INFO: compute loss batch 400
+2026-03-21 18:41:55,938 CONQUER.train INFO: compute loss batch 500
+2026-03-21 18:42:02,489 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 18:42:52,641 CONQUER.train INFO: Epoch[16] Iteration[100/566], loss: 3.0535, bge_loss: 1.2908, tse_loss: 1.5122, main_loss: 2.0850, loss_ccl: 1.0504, loss_rematch: 1.1487, Base Lr: 9.21e-06
+2026-03-21 18:43:34,640 CONQUER.train INFO: Epoch[16] Iteration[200/566], loss: 3.0168, bge_loss: 1.2793, tse_loss: 1.4867, main_loss: 3.1440, loss_ccl: 0.9710, loss_rematch: 0.7461, Base Lr: 9.21e-06
+2026-03-21 18:44:16,627 CONQUER.train INFO: Epoch[16] Iteration[300/566], loss: 3.0270, bge_loss: 1.2722, tse_loss: 1.5064, main_loss: 3.3110, loss_ccl: 1.0971, loss_rematch: 1.8836, Base Lr: 9.21e-06
+2026-03-21 18:44:58,224 CONQUER.train INFO: Epoch[16] Iteration[400/566], loss: 3.0327, bge_loss: 1.2815, tse_loss: 1.5012, main_loss: 2.4889, loss_ccl: 1.0863, loss_rematch: 0.5520, Base Lr: 9.21e-06
+2026-03-21 18:45:40,246 CONQUER.train INFO: Epoch[16] Iteration[500/566], loss: 3.0008, bge_loss: 1.2683, tse_loss: 1.4859, main_loss: 2.1828, loss_ccl: 1.0502, loss_rematch: 0.3337, Base Lr: 9.21e-06
+2026-03-21 18:46:05,941 CONQUER.train INFO: Epoch 16 done. Time per batch: 0.790[s] Speed: 81.0[samples/s]
+2026-03-21 18:46:05,941 CONQUER.train INFO: Validation Results - Epoch: 16
+2026-03-21 18:46:44,918 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 75.29 | 93.45 | 96.53 | 83.17 | 83.17 | 265.26627 |
+|     i2t     | 89.94 | 98.22 | 99.21 | 78.33 | 56.51 |  287.3767 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 18:46:55,640 CONQUER.train INFO: compute loss batch 0
+2026-03-21 18:47:37,639 CONQUER.train INFO: compute loss batch 100
+2026-03-21 18:48:19,023 CONQUER.train INFO: compute loss batch 200
+2026-03-21 18:49:00,825 CONQUER.train INFO: compute loss batch 300
+2026-03-21 18:49:44,435 CONQUER.train INFO: compute loss batch 400
+2026-03-21 18:49:59,922 CONQUER.train INFO: compute loss batch 500
+2026-03-21 18:50:06,179 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 18:50:55,826 CONQUER.train INFO: Epoch[17] Iteration[100/566], loss: 2.6657, bge_loss: 1.1059, tse_loss: 1.2982, main_loss: 2.0186, loss_ccl: 1.0166, loss_rematch: 0.6691, Base Lr: 9.05e-06
+2026-03-21 18:51:36,582 CONQUER.train INFO: Epoch[17] Iteration[200/566], loss: 2.7184, bge_loss: 1.1314, tse_loss: 1.3297, main_loss: 1.7680, loss_ccl: 0.9672, loss_rematch: 0.4908, Base Lr: 9.05e-06
+2026-03-21 18:52:18,020 CONQUER.train INFO: Epoch[17] Iteration[300/566], loss: 2.7453, bge_loss: 1.1440, tse_loss: 1.3509, main_loss: 1.2845, loss_ccl: 0.9966, loss_rematch: 0.8723, Base Lr: 9.05e-06
+2026-03-21 18:52:58,740 CONQUER.train INFO: Epoch[17] Iteration[400/566], loss: 2.7692, bge_loss: 1.1590, tse_loss: 1.3580, main_loss: 1.8528, loss_ccl: 1.0671, loss_rematch: 0.6537, Base Lr: 9.05e-06
+2026-03-21 18:53:39,580 CONQUER.train INFO: Epoch[17] Iteration[500/566], loss: 2.7865, bge_loss: 1.1657, tse_loss: 1.3706, main_loss: 2.1835, loss_ccl: 1.0666, loss_rematch: 0.1896, Base Lr: 9.05e-06
+2026-03-21 18:54:05,982 CONQUER.train INFO: Epoch 17 done. Time per batch: 0.779[s] Speed: 82.2[samples/s]
+2026-03-21 18:54:05,982 CONQUER.train INFO: Validation Results - Epoch: 17
+2026-03-21 18:54:43,325 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 74.97 | 93.06 | 96.23 | 82.88 | 82.88 | 264.26038 |
+|     i2t     | 88.86 | 97.83 | 99.31 | 77.90 | 56.63 | 285.99606 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 18:54:54,227 CONQUER.train INFO: compute loss batch 0
+2026-03-21 18:55:37,133 CONQUER.train INFO: compute loss batch 100
+2026-03-21 18:56:18,537 CONQUER.train INFO: compute loss batch 200
+2026-03-21 18:57:01,924 CONQUER.train INFO: compute loss batch 300
+2026-03-21 18:57:44,037 CONQUER.train INFO: compute loss batch 400
+2026-03-21 18:58:00,433 CONQUER.train INFO: compute loss batch 500
+2026-03-21 18:58:06,774 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 18:58:56,537 CONQUER.train INFO: Epoch[18] Iteration[100/566], loss: 2.8405, bge_loss: 1.2064, tse_loss: 1.3972, main_loss: 2.3350, loss_ccl: 1.0461, loss_rematch: 0.4173, Base Lr: 8.87e-06
+2026-03-21 18:59:38,062 CONQUER.train INFO: Epoch[18] Iteration[200/566], loss: 2.9268, bge_loss: 1.2480, tse_loss: 1.4310, main_loss: 2.5607, loss_ccl: 0.9447, loss_rematch: 0.8114, Base Lr: 8.87e-06
+2026-03-21 19:00:19,246 CONQUER.train INFO: Epoch[18] Iteration[300/566], loss: 2.8809, bge_loss: 1.2147, tse_loss: 1.4162, main_loss: 2.6629, loss_ccl: 1.0944, loss_rematch: 1.0342, Base Lr: 8.87e-06
+2026-03-21 19:01:01,038 CONQUER.train INFO: Epoch[18] Iteration[400/566], loss: 2.9109, bge_loss: 1.2358, tse_loss: 1.4293, main_loss: 2.2896, loss_ccl: 1.0286, loss_rematch: 0.1036, Base Lr: 8.87e-06
+2026-03-21 19:01:42,275 CONQUER.train INFO: Epoch[18] Iteration[500/566], loss: 2.8639, bge_loss: 1.2177, tse_loss: 1.4065, main_loss: 3.7355, loss_ccl: 1.0544, loss_rematch: 0.5132, Base Lr: 8.87e-06
+2026-03-21 19:02:08,095 CONQUER.train INFO: Epoch 18 done. Time per batch: 0.786[s] Speed: 81.5[samples/s]
+2026-03-21 19:02:08,096 CONQUER.train INFO: Validation Results - Epoch: 18
+2026-03-21 19:02:47,925 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 74.93 | 93.23 | 96.43 | 82.98 | 82.98 | 264.59564 |
+|     i2t     | 89.45 | 98.22 | 99.21 | 78.34 | 57.09 |  286.8836 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 19:02:58,629 CONQUER.train INFO: compute loss batch 0
+2026-03-21 19:03:41,137 CONQUER.train INFO: compute loss batch 100
+2026-03-21 19:04:23,433 CONQUER.train INFO: compute loss batch 200
+2026-03-21 19:05:07,434 CONQUER.train INFO: compute loss batch 300
+2026-03-21 19:05:49,534 CONQUER.train INFO: compute loss batch 400
+2026-03-21 19:06:04,331 CONQUER.train INFO: compute loss batch 500
+2026-03-21 19:06:10,746 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 19:07:01,224 CONQUER.train INFO: Epoch[19] Iteration[100/566], loss: 2.4973, bge_loss: 1.0690, tse_loss: 1.1810, main_loss: 2.4577, loss_ccl: 1.0985, loss_rematch: 0.5965, Base Lr: 8.68e-06
+2026-03-21 19:07:43,370 CONQUER.train INFO: Epoch[19] Iteration[200/566], loss: 2.6864, bge_loss: 1.1485, tse_loss: 1.3023, main_loss: 1.4655, loss_ccl: 0.9473, loss_rematch: 0.4859, Base Lr: 8.68e-06
+2026-03-21 19:08:25,340 CONQUER.train INFO: Epoch[19] Iteration[300/566], loss: 2.6809, bge_loss: 1.1411, tse_loss: 1.3141, main_loss: 2.2135, loss_ccl: 1.1009, loss_rematch: 0.7267, Base Lr: 8.68e-06
+2026-03-21 19:09:06,623 CONQUER.train INFO: Epoch[19] Iteration[400/566], loss: 2.6967, bge_loss: 1.1565, tse_loss: 1.3196, main_loss: 3.0812, loss_ccl: 1.0700, loss_rematch: 0.5526, Base Lr: 8.68e-06
+2026-03-21 19:09:48,371 CONQUER.train INFO: Epoch[19] Iteration[500/566], loss: 2.6850, bge_loss: 1.1524, tse_loss: 1.3163, main_loss: 1.9388, loss_ccl: 1.0278, loss_rematch: 0.2140, Base Lr: 8.68e-06
+2026-03-21 19:10:14,272 CONQUER.train INFO: Epoch 19 done. Time per batch: 0.788[s] Speed: 81.2[samples/s]
+2026-03-21 19:10:14,272 CONQUER.train INFO: Validation Results - Epoch: 19
+2026-03-21 19:10:53,540 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 74.52 | 93.18 | 96.37 | 82.54 | 82.54 | 264.06314 |
+|     i2t     | 87.77 | 97.83 | 99.21 | 77.51 | 56.76 | 284.81262 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 19:11:04,017 CONQUER.train INFO: compute loss batch 0
+2026-03-21 19:11:47,620 CONQUER.train INFO: compute loss batch 100
+2026-03-21 19:12:30,421 CONQUER.train INFO: compute loss batch 200
+2026-03-21 19:13:11,234 CONQUER.train INFO: compute loss batch 300
+2026-03-21 19:13:53,527 CONQUER.train INFO: compute loss batch 400
+2026-03-21 19:14:08,439 CONQUER.train INFO: compute loss batch 500
+2026-03-21 19:14:14,797 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 19:15:05,227 CONQUER.train INFO: Epoch[20] Iteration[100/566], loss: 2.5892, bge_loss: 1.1043, tse_loss: 1.2617, main_loss: 2.5204, loss_ccl: 0.9969, loss_rematch: 0.7263, Base Lr: 8.48e-06
+2026-03-21 19:15:47,129 CONQUER.train INFO: Epoch[20] Iteration[200/566], loss: 2.5669, bge_loss: 1.0968, tse_loss: 1.2443, main_loss: 1.3686, loss_ccl: 0.9078, loss_rematch: 0.4370, Base Lr: 8.48e-06
+2026-03-21 19:16:28,650 CONQUER.train INFO: Epoch[20] Iteration[300/566], loss: 2.5551, bge_loss: 1.0842, tse_loss: 1.2467, main_loss: 2.2075, loss_ccl: 1.0928, loss_rematch: 1.4879, Base Lr: 8.48e-06
+2026-03-21 19:17:10,340 CONQUER.train INFO: Epoch[20] Iteration[400/566], loss: 2.5303, bge_loss: 1.0798, tse_loss: 1.2359, main_loss: 2.5393, loss_ccl: 1.0297, loss_rematch: 0.0787, Base Lr: 8.48e-06
+2026-03-21 19:17:51,926 CONQUER.train INFO: Epoch[20] Iteration[500/566], loss: 2.5359, bge_loss: 1.0837, tse_loss: 1.2410, main_loss: 2.9670, loss_ccl: 1.0484, loss_rematch: 0.3104, Base Lr: 8.48e-06
+2026-03-21 19:18:17,601 CONQUER.train INFO: Epoch 20 done. Time per batch: 0.784[s] Speed: 81.6[samples/s]
+2026-03-21 19:18:17,602 CONQUER.train INFO: Validation Results - Epoch: 20
+2026-03-21 19:18:56,542 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 75.60 | 93.25 | 96.49 | 83.46 | 83.46 | 265.34515 |
+|     i2t     | 89.25 | 97.93 | 99.11 | 78.46 | 57.26 | 286.29193 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 19:19:13,838 CONQUER.train INFO: compute loss batch 0
+2026-03-21 19:19:56,322 CONQUER.train INFO: compute loss batch 100
+2026-03-21 19:20:38,819 CONQUER.train INFO: compute loss batch 200
+2026-03-21 19:21:20,324 CONQUER.train INFO: compute loss batch 300
+2026-03-21 19:22:01,744 CONQUER.train INFO: compute loss batch 400
+2026-03-21 19:22:13,581 CONQUER.train INFO: compute loss batch 500
+2026-03-21 19:22:20,097 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 19:23:10,265 CONQUER.train INFO: Epoch[21] Iteration[100/566], loss: 2.4729, bge_loss: 1.0735, tse_loss: 1.1878, main_loss: 2.4240, loss_ccl: 0.9886, loss_rematch: 0.3443, Base Lr: 8.27e-06
+2026-03-21 19:23:51,769 CONQUER.train INFO: Epoch[21] Iteration[200/566], loss: 2.4938, bge_loss: 1.0773, tse_loss: 1.2061, main_loss: 3.1087, loss_ccl: 0.9713, loss_rematch: 0.4500, Base Lr: 8.27e-06
+2026-03-21 19:24:33,627 CONQUER.train INFO: Epoch[21] Iteration[300/566], loss: 2.5092, bge_loss: 1.0845, tse_loss: 1.2206, main_loss: 1.9992, loss_ccl: 0.9675, loss_rematch: 1.3350, Base Lr: 8.27e-06
+2026-03-21 19:25:15,722 CONQUER.train INFO: Epoch[21] Iteration[400/566], loss: 2.4720, bge_loss: 1.0715, tse_loss: 1.2006, main_loss: 2.6542, loss_ccl: 0.9817, loss_rematch: 0.2376, Base Lr: 8.27e-06
+2026-03-21 19:25:57,850 CONQUER.train INFO: Epoch[21] Iteration[500/566], loss: 2.4676, bge_loss: 1.0687, tse_loss: 1.2030, main_loss: 2.4507, loss_ccl: 1.0559, loss_rematch: 0.4156, Base Lr: 8.27e-06
+2026-03-21 19:26:23,718 CONQUER.train INFO: Epoch 21 done. Time per batch: 0.778[s] Speed: 82.3[samples/s]
+2026-03-21 19:26:23,719 CONQUER.train INFO: Validation Results - Epoch: 21
+2026-03-21 19:27:03,341 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 75.21 | 93.20 | 96.31 | 83.07 | 83.07 | 264.71402 |
+|     i2t     | 88.46 | 98.42 | 99.21 | 77.94 | 56.89 | 286.09467 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 19:27:14,228 CONQUER.train INFO: compute loss batch 0
+2026-03-21 19:27:57,417 CONQUER.train INFO: compute loss batch 100
+2026-03-21 19:28:39,537 CONQUER.train INFO: compute loss batch 200
+2026-03-21 19:29:23,729 CONQUER.train INFO: compute loss batch 300
+2026-03-21 19:30:05,140 CONQUER.train INFO: compute loss batch 400
+2026-03-21 19:30:17,826 CONQUER.train INFO: compute loss batch 500
+2026-03-21 19:30:24,241 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 19:31:14,564 CONQUER.train INFO: Epoch[22] Iteration[100/566], loss: 2.4073, bge_loss: 1.0376, tse_loss: 1.1722, main_loss: 2.0105, loss_ccl: 0.9846, loss_rematch: 0.8126, Base Lr: 8.05e-06
+2026-03-21 19:31:57,085 CONQUER.train INFO: Epoch[22] Iteration[200/566], loss: 2.4895, bge_loss: 1.0699, tse_loss: 1.2194, main_loss: 1.4984, loss_ccl: 0.8836, loss_rematch: 0.6752, Base Lr: 8.05e-06
+2026-03-21 19:32:39,443 CONQUER.train INFO: Epoch[22] Iteration[300/566], loss: 2.4660, bge_loss: 1.0600, tse_loss: 1.2133, main_loss: 2.7165, loss_ccl: 1.0611, loss_rematch: 0.9199, Base Lr: 8.05e-06
+2026-03-21 19:33:21,272 CONQUER.train INFO: Epoch[22] Iteration[400/566], loss: 2.4588, bge_loss: 1.0616, tse_loss: 1.2119, main_loss: 2.3770, loss_ccl: 1.0010, loss_rematch: 0.0402, Base Lr: 8.05e-06
+2026-03-21 19:34:00,571 CONQUER.train INFO: Epoch[22] Iteration[500/566], loss: 2.4309, bge_loss: 1.0490, tse_loss: 1.1966, main_loss: 2.5621, loss_ccl: 0.9950, loss_rematch: 0.0983, Base Lr: 8.05e-06
+2026-03-21 19:34:24,007 CONQUER.train INFO: Epoch 22 done. Time per batch: 0.778[s] Speed: 82.2[samples/s]
+2026-03-21 19:34:24,008 CONQUER.train INFO: Validation Results - Epoch: 22
+2026-03-21 19:35:00,629 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.17 | 93.51 | 96.43 | 83.76 | 83.76 | 266.11438 |
+|     i2t     | 88.36 | 98.42 | 99.51 | 78.20 | 56.96 |  286.2919 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 19:35:14,037 CONQUER.train INFO: compute loss batch 0
+2026-03-21 19:35:57,337 CONQUER.train INFO: compute loss batch 100
+2026-03-21 19:36:36,624 CONQUER.train INFO: compute loss batch 200
+2026-03-21 19:37:16,222 CONQUER.train INFO: compute loss batch 300
+2026-03-21 19:37:53,441 CONQUER.train INFO: compute loss batch 400
+2026-03-21 19:38:06,921 CONQUER.train INFO: compute loss batch 500
+2026-03-21 19:38:12,581 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 19:38:58,123 CONQUER.train INFO: Epoch[23] Iteration[100/566], loss: 2.2023, bge_loss: 0.9484, tse_loss: 1.0743, main_loss: 2.0399, loss_ccl: 0.9994, loss_rematch: 0.2932, Base Lr: 7.82e-06
+2026-03-21 19:39:34,817 CONQUER.train INFO: Epoch[23] Iteration[200/566], loss: 2.2931, bge_loss: 1.0015, tse_loss: 1.1134, main_loss: 1.8440, loss_ccl: 0.9292, loss_rematch: 0.5128, Base Lr: 7.82e-06
+2026-03-21 19:40:11,370 CONQUER.train INFO: Epoch[23] Iteration[300/566], loss: 2.3366, bge_loss: 1.0185, tse_loss: 1.1440, main_loss: 2.9164, loss_ccl: 1.0726, loss_rematch: 1.3402, Base Lr: 7.82e-06
+2026-03-21 19:40:47,873 CONQUER.train INFO: Epoch[23] Iteration[400/566], loss: 2.3132, bge_loss: 1.0131, tse_loss: 1.1240, main_loss: 2.1594, loss_ccl: 0.9806, loss_rematch: 0.5727, Base Lr: 7.82e-06
+2026-03-21 19:41:24,180 CONQUER.train INFO: Epoch[23] Iteration[500/566], loss: 2.2914, bge_loss: 1.0068, tse_loss: 1.1095, main_loss: 2.6261, loss_ccl: 0.9617, loss_rematch: 0.4412, Base Lr: 7.82e-06
+2026-03-21 19:41:46,970 CONQUER.train INFO: Epoch 23 done. Time per batch: 0.708[s] Speed: 90.3[samples/s]
+2026-03-21 19:41:46,971 CONQUER.train INFO: Validation Results - Epoch: 23
+2026-03-21 19:42:23,219 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 75.62 | 92.94 | 96.41 | 83.28 | 83.28 |  264.9704 |
+|     i2t     | 88.95 | 97.83 | 99.31 | 78.18 | 56.66 | 286.09467 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 19:42:32,438 CONQUER.train INFO: compute loss batch 0
+2026-03-21 19:43:14,541 CONQUER.train INFO: compute loss batch 100
+2026-03-21 19:43:52,719 CONQUER.train INFO: compute loss batch 200
+2026-03-21 19:44:32,037 CONQUER.train INFO: compute loss batch 300
+2026-03-21 19:45:10,636 CONQUER.train INFO: compute loss batch 400
+2026-03-21 19:45:26,726 CONQUER.train INFO: compute loss batch 500
+2026-03-21 19:45:32,452 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 19:46:17,358 CONQUER.train INFO: Epoch[24] Iteration[100/566], loss: 2.2010, bge_loss: 0.9714, tse_loss: 1.0581, main_loss: 1.7378, loss_ccl: 0.9734, loss_rematch: 0.8938, Base Lr: 7.58e-06
+2026-03-21 19:46:54,025 CONQUER.train INFO: Epoch[24] Iteration[200/566], loss: 2.2190, bge_loss: 0.9703, tse_loss: 1.0680, main_loss: 1.5648, loss_ccl: 0.9625, loss_rematch: 0.5091, Base Lr: 7.58e-06
+2026-03-21 19:47:30,619 CONQUER.train INFO: Epoch[24] Iteration[300/566], loss: 2.2125, bge_loss: 0.9679, tse_loss: 1.0762, main_loss: 1.3748, loss_ccl: 1.0102, loss_rematch: 0.5324, Base Lr: 7.58e-06
+2026-03-21 19:48:06,876 CONQUER.train INFO: Epoch[24] Iteration[400/566], loss: 2.2390, bge_loss: 0.9814, tse_loss: 1.0931, main_loss: 2.4038, loss_ccl: 1.0997, loss_rematch: 0.8934, Base Lr: 7.58e-06
+2026-03-21 19:48:43,084 CONQUER.train INFO: Epoch[24] Iteration[500/566], loss: 2.2753, bge_loss: 1.0047, tse_loss: 1.1094, main_loss: 2.0585, loss_ccl: 0.9680, loss_rematch: 0.4444, Base Lr: 7.58e-06
+2026-03-21 19:49:05,706 CONQUER.train INFO: Epoch 24 done. Time per batch: 0.711[s] Speed: 90.0[samples/s]
+2026-03-21 19:49:05,717 CONQUER.train INFO: Validation Results - Epoch: 24
+2026-03-21 19:49:40,648 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 75.35 | 93.12 | 96.27 | 83.14 | 83.14 | 264.73373 |
+|     i2t     | 87.97 | 97.53 | 99.21 | 77.80 | 56.50 |  284.714  |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 19:49:49,726 CONQUER.train INFO: compute loss batch 0
+2026-03-21 19:50:27,332 CONQUER.train INFO: compute loss batch 100
+2026-03-21 19:51:04,439 CONQUER.train INFO: compute loss batch 200
+2026-03-21 19:51:42,238 CONQUER.train INFO: compute loss batch 300
+2026-03-21 19:52:18,035 CONQUER.train INFO: compute loss batch 400
+2026-03-21 19:52:45,026 CONQUER.train INFO: compute loss batch 500
+2026-03-21 19:52:50,965 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 19:53:35,485 CONQUER.train INFO: Epoch[25] Iteration[100/566], loss: 2.1969, bge_loss: 0.9589, tse_loss: 1.0731, main_loss: 1.8771, loss_ccl: 1.0041, loss_rematch: 0.2285, Base Lr: 7.33e-06
+2026-03-21 19:54:12,385 CONQUER.train INFO: Epoch[25] Iteration[200/566], loss: 2.2363, bge_loss: 0.9663, tse_loss: 1.0971, main_loss: 2.4501, loss_ccl: 0.9050, loss_rematch: 0.0598, Base Lr: 7.33e-06
+2026-03-21 19:54:48,721 CONQUER.train INFO: Epoch[25] Iteration[300/566], loss: 2.2835, bge_loss: 0.9974, tse_loss: 1.1165, main_loss: 1.4913, loss_ccl: 1.0485, loss_rematch: 1.2423, Base Lr: 7.33e-06
+2026-03-21 19:55:24,984 CONQUER.train INFO: Epoch[25] Iteration[400/566], loss: 2.2753, bge_loss: 0.9926, tse_loss: 1.1145, main_loss: 2.2203, loss_ccl: 0.9302, loss_rematch: 0.5832, Base Lr: 7.33e-06
+2026-03-21 19:56:00,824 CONQUER.train INFO: Epoch[25] Iteration[500/566], loss: 2.2476, bge_loss: 0.9795, tse_loss: 1.1000, main_loss: 0.9627, loss_ccl: 0.9401, loss_rematch: 0.4924, Base Lr: 7.33e-06
+2026-03-21 19:56:23,494 CONQUER.train INFO: Epoch 25 done. Time per batch: 0.712[s] Speed: 89.9[samples/s]
+2026-03-21 19:56:23,494 CONQUER.train INFO: Validation Results - Epoch: 25
+2026-03-21 19:56:58,119 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 75.33 | 93.35 | 96.39 | 83.15 | 83.15 | 265.06903 |
+|     i2t     | 89.35 | 97.83 | 99.11 | 78.28 | 56.88 | 286.29193 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 19:57:06,929 CONQUER.train INFO: compute loss batch 0
+2026-03-21 19:57:44,940 CONQUER.train INFO: compute loss batch 100
+2026-03-21 19:58:23,024 CONQUER.train INFO: compute loss batch 200
+2026-03-21 19:59:04,340 CONQUER.train INFO: compute loss batch 300
+2026-03-21 19:59:43,338 CONQUER.train INFO: compute loss batch 400
+2026-03-21 20:00:02,631 CONQUER.train INFO: compute loss batch 500
+2026-03-21 20:00:08,180 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 20:00:53,371 CONQUER.train INFO: Epoch[26] Iteration[100/566], loss: 2.0725, bge_loss: 0.8834, tse_loss: 1.0306, main_loss: 3.6553, loss_ccl: 1.0636, loss_rematch: 0.4432, Base Lr: 7.08e-06
+2026-03-21 20:01:30,283 CONQUER.train INFO: Epoch[26] Iteration[200/566], loss: 2.0372, bge_loss: 0.8707, tse_loss: 1.0003, main_loss: 1.8767, loss_ccl: 0.9634, loss_rematch: 0.3232, Base Lr: 7.08e-06
+2026-03-21 20:02:07,026 CONQUER.train INFO: Epoch[26] Iteration[300/566], loss: 2.0480, bge_loss: 0.8911, tse_loss: 0.9949, main_loss: 0.9193, loss_ccl: 0.9253, loss_rematch: 0.3205, Base Lr: 7.08e-06
+2026-03-21 20:02:43,660 CONQUER.train INFO: Epoch[26] Iteration[400/566], loss: 2.0380, bge_loss: 0.8858, tse_loss: 0.9945, main_loss: 2.1417, loss_ccl: 1.0165, loss_rematch: 0.6055, Base Lr: 7.08e-06
+2026-03-21 20:03:19,979 CONQUER.train INFO: Epoch[26] Iteration[500/566], loss: 2.0248, bge_loss: 0.8843, tse_loss: 0.9862, main_loss: 1.5454, loss_ccl: 0.9656, loss_rematch: 0.4211, Base Lr: 7.08e-06
+2026-03-21 20:03:42,683 CONQUER.train INFO: Epoch 26 done. Time per batch: 0.715[s] Speed: 89.6[samples/s]
+2026-03-21 20:03:42,684 CONQUER.train INFO: Validation Results - Epoch: 26
+2026-03-21 20:04:18,237 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 75.72 | 93.20 | 96.43 | 83.42 | 83.42 | 265.34515 |
+|     i2t     | 88.76 | 98.22 | 99.11 | 78.26 | 57.37 | 286.09467 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 20:04:26,738 CONQUER.train INFO: compute loss batch 0
+2026-03-21 20:05:09,040 CONQUER.train INFO: compute loss batch 100
+2026-03-21 20:05:50,033 CONQUER.train INFO: compute loss batch 200
+2026-03-21 20:06:29,221 CONQUER.train INFO: compute loss batch 300
+2026-03-21 20:07:08,622 CONQUER.train INFO: compute loss batch 400
+2026-03-21 20:07:22,760 CONQUER.train INFO: compute loss batch 500
+2026-03-21 20:07:28,451 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 20:08:13,245 CONQUER.train INFO: Epoch[27] Iteration[100/566], loss: 2.1736, bge_loss: 0.9528, tse_loss: 1.0597, main_loss: 1.8757, loss_ccl: 0.9876, loss_rematch: 0.5680, Base Lr: 6.81e-06
+2026-03-21 20:08:50,066 CONQUER.train INFO: Epoch[27] Iteration[200/566], loss: 2.1641, bge_loss: 0.9530, tse_loss: 1.0467, main_loss: 1.6923, loss_ccl: 0.8978, loss_rematch: 0.3054, Base Lr: 6.81e-06
+2026-03-21 20:09:26,639 CONQUER.train INFO: Epoch[27] Iteration[300/566], loss: 2.1852, bge_loss: 0.9660, tse_loss: 1.0608, main_loss: 5.4670, loss_ccl: 1.0243, loss_rematch: 0.7087, Base Lr: 6.81e-06
+2026-03-21 20:10:03,173 CONQUER.train INFO: Epoch[27] Iteration[400/566], loss: 2.1177, bge_loss: 0.9414, tse_loss: 1.0247, main_loss: 2.0205, loss_ccl: 1.0151, loss_rematch: 0.1886, Base Lr: 6.81e-06
+2026-03-21 20:10:39,568 CONQUER.train INFO: Epoch[27] Iteration[500/566], loss: 2.1026, bge_loss: 0.9363, tse_loss: 1.0160, main_loss: 2.2987, loss_ccl: 1.0368, loss_rematch: 0.1720, Base Lr: 6.81e-06
+2026-03-21 20:11:02,469 CONQUER.train INFO: Epoch 27 done. Time per batch: 0.714[s] Speed: 89.6[samples/s]
+2026-03-21 20:11:02,470 CONQUER.train INFO: Validation Results - Epoch: 27
+2026-03-21 20:11:36,534 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 75.76 | 93.41 | 96.59 | 83.58 | 83.58 | 265.75937 |
+|     i2t     | 89.45 | 98.52 | 99.51 | 78.94 | 58.18 | 287.47534 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 20:11:44,721 CONQUER.train INFO: compute loss batch 0
+2026-03-21 20:12:24,040 CONQUER.train INFO: compute loss batch 100
+2026-03-21 20:13:05,240 CONQUER.train INFO: compute loss batch 200
+2026-03-21 20:13:44,041 CONQUER.train INFO: compute loss batch 300
+2026-03-21 20:14:22,836 CONQUER.train INFO: compute loss batch 400
+2026-03-21 20:14:40,036 CONQUER.train INFO: compute loss batch 500
+2026-03-21 20:14:45,682 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 20:15:30,171 CONQUER.train INFO: Epoch[28] Iteration[100/566], loss: 1.9043, bge_loss: 0.8460, tse_loss: 0.9282, main_loss: 1.3398, loss_ccl: 0.9850, loss_rematch: 0.1760, Base Lr: 6.55e-06
+2026-03-21 20:16:06,166 CONQUER.train INFO: Epoch[28] Iteration[200/566], loss: 1.9882, bge_loss: 0.8800, tse_loss: 0.9603, main_loss: 1.1257, loss_ccl: 0.9086, loss_rematch: 0.6466, Base Lr: 6.55e-06
+2026-03-21 20:16:42,180 CONQUER.train INFO: Epoch[28] Iteration[300/566], loss: 2.0446, bge_loss: 0.9191, tse_loss: 0.9829, main_loss: 2.0958, loss_ccl: 1.0485, loss_rematch: 0.7892, Base Lr: 6.55e-06
+2026-03-21 20:17:18,079 CONQUER.train INFO: Epoch[28] Iteration[400/566], loss: 2.0076, bge_loss: 0.9039, tse_loss: 0.9617, main_loss: 2.6948, loss_ccl: 0.9922, loss_rematch: 0.2489, Base Lr: 6.55e-06
+2026-03-21 20:17:54,272 CONQUER.train INFO: Epoch[28] Iteration[500/566], loss: 1.9962, bge_loss: 0.9018, tse_loss: 0.9530, main_loss: 0.7964, loss_ccl: 0.9460, loss_rematch: 0.3469, Base Lr: 6.55e-06
+2026-03-21 20:18:16,821 CONQUER.train INFO: Epoch 28 done. Time per batch: 0.707[s] Speed: 90.5[samples/s]
+2026-03-21 20:18:16,821 CONQUER.train INFO: Validation Results - Epoch: 28
+2026-03-21 20:18:52,225 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 75.74 | 93.55 | 96.49 | 83.50 | 83.50 |  265.7791 |
+|     i2t     | 88.17 | 98.62 | 99.11 | 78.20 | 57.30 | 285.89743 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 20:19:01,337 CONQUER.train INFO: compute loss batch 0
+2026-03-21 20:19:41,222 CONQUER.train INFO: compute loss batch 100
+2026-03-21 20:20:21,025 CONQUER.train INFO: compute loss batch 200
+2026-03-21 20:21:00,621 CONQUER.train INFO: compute loss batch 300
+2026-03-21 20:21:41,740 CONQUER.train INFO: compute loss batch 400
+2026-03-21 20:21:55,130 CONQUER.train INFO: compute loss batch 500
+2026-03-21 20:22:00,669 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 20:22:45,237 CONQUER.train INFO: Epoch[29] Iteration[100/566], loss: 1.9157, bge_loss: 0.8487, tse_loss: 0.9243, main_loss: 1.8950, loss_ccl: 0.9602, loss_rematch: 0.1744, Base Lr: 6.27e-06
+2026-03-21 20:23:21,636 CONQUER.train INFO: Epoch[29] Iteration[200/566], loss: 1.8963, bge_loss: 0.8420, tse_loss: 0.9010, main_loss: 1.4003, loss_ccl: 0.8953, loss_rematch: 0.2936, Base Lr: 6.27e-06
+2026-03-21 20:23:58,068 CONQUER.train INFO: Epoch[29] Iteration[300/566], loss: 1.8909, bge_loss: 0.8423, tse_loss: 0.9045, main_loss: 1.2866, loss_ccl: 0.9421, loss_rematch: 0.3771, Base Lr: 6.27e-06
+2026-03-21 20:24:34,379 CONQUER.train INFO: Epoch[29] Iteration[400/566], loss: 1.9025, bge_loss: 0.8477, tse_loss: 0.9164, main_loss: 2.8813, loss_ccl: 1.0391, loss_rematch: 0.0529, Base Lr: 6.27e-06
+2026-03-21 20:25:10,769 CONQUER.train INFO: Epoch[29] Iteration[500/566], loss: 1.8967, bge_loss: 0.8492, tse_loss: 0.9116, main_loss: 1.8414, loss_ccl: 0.9277, loss_rematch: 0.0762, Base Lr: 6.27e-06
+2026-03-21 20:25:33,574 CONQUER.train INFO: Epoch 29 done. Time per batch: 0.709[s] Speed: 90.3[samples/s]
+2026-03-21 20:25:33,574 CONQUER.train INFO: Validation Results - Epoch: 29
+2026-03-21 20:26:08,841 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 75.86 | 93.41 | 96.49 | 83.59 | 83.59 | 265.75937 |
+|     i2t     | 87.87 | 98.42 | 99.31 | 78.32 | 57.38 | 285.60156 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 20:26:19,733 CONQUER.train INFO: compute loss batch 0
+2026-03-21 20:27:00,330 CONQUER.train INFO: compute loss batch 100
+2026-03-21 20:27:42,532 CONQUER.train INFO: compute loss batch 200
+2026-03-21 20:28:24,334 CONQUER.train INFO: compute loss batch 300
+2026-03-21 20:28:59,821 CONQUER.train INFO: compute loss batch 400
+2026-03-21 20:29:11,383 CONQUER.train INFO: compute loss batch 500
+2026-03-21 20:29:16,985 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 20:30:02,036 CONQUER.train INFO: Epoch[30] Iteration[100/566], loss: 1.8810, bge_loss: 0.8505, tse_loss: 0.9211, main_loss: 1.8116, loss_ccl: 0.9803, loss_rematch: 0.0381, Base Lr: 5.99e-06
+2026-03-21 20:30:38,776 CONQUER.train INFO: Epoch[30] Iteration[200/566], loss: 1.8535, bge_loss: 0.8291, tse_loss: 0.9093, main_loss: 2.0079, loss_ccl: 0.9220, loss_rematch: 0.2051, Base Lr: 5.99e-06
+2026-03-21 20:31:15,543 CONQUER.train INFO: Epoch[30] Iteration[300/566], loss: 1.8744, bge_loss: 0.8402, tse_loss: 0.9141, main_loss: 2.8404, loss_ccl: 1.0106, loss_rematch: 0.6367, Base Lr: 5.99e-06
+2026-03-21 20:31:52,021 CONQUER.train INFO: Epoch[30] Iteration[400/566], loss: 1.8854, bge_loss: 0.8497, tse_loss: 0.9193, main_loss: 5.0232, loss_ccl: 1.0656, loss_rematch: 0.0692, Base Lr: 5.99e-06
+2026-03-21 20:32:28,317 CONQUER.train INFO: Epoch[30] Iteration[500/566], loss: 1.8819, bge_loss: 0.8516, tse_loss: 0.9107, main_loss: 1.6407, loss_ccl: 0.9673, loss_rematch: 0.4610, Base Lr: 5.99e-06
+2026-03-21 20:32:51,195 CONQUER.train INFO: Epoch 30 done. Time per batch: 0.710[s] Speed: 90.1[samples/s]
+2026-03-21 20:32:51,195 CONQUER.train INFO: Validation Results - Epoch: 30
+2026-03-21 20:33:27,047 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.13 | 93.65 | 96.84 | 83.74 | 83.74 | 266.62723 |
+|     i2t     | 88.56 | 98.52 | 99.31 | 78.39 | 57.55 | 286.39053 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 20:33:36,140 CONQUER.train INFO: compute loss batch 0
+2026-03-21 20:34:16,541 CONQUER.train INFO: compute loss batch 100
+2026-03-21 20:34:54,922 CONQUER.train INFO: compute loss batch 200
+2026-03-21 20:35:35,239 CONQUER.train INFO: compute loss batch 300
+2026-03-21 20:36:12,334 CONQUER.train INFO: compute loss batch 400
+2026-03-21 20:36:29,683 CONQUER.train INFO: compute loss batch 500
+2026-03-21 20:36:35,297 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 20:37:20,669 CONQUER.train INFO: Epoch[31] Iteration[100/566], loss: 1.8324, bge_loss: 0.8188, tse_loss: 0.8903, main_loss: 1.2879, loss_ccl: 1.0185, loss_rematch: 0.6676, Base Lr: 5.71e-06
+2026-03-21 20:37:57,376 CONQUER.train INFO: Epoch[31] Iteration[200/566], loss: 1.8218, bge_loss: 0.8220, tse_loss: 0.8712, main_loss: 1.3091, loss_ccl: 0.9706, loss_rematch: 0.6462, Base Lr: 5.71e-06
+2026-03-21 20:38:33,983 CONQUER.train INFO: Epoch[31] Iteration[300/566], loss: 1.8082, bge_loss: 0.8184, tse_loss: 0.8651, main_loss: 0.5923, loss_ccl: 0.9653, loss_rematch: 0.9551, Base Lr: 5.71e-06
+2026-03-21 20:39:10,654 CONQUER.train INFO: Epoch[31] Iteration[400/566], loss: 1.8414, bge_loss: 0.8352, tse_loss: 0.8836, main_loss: 3.2107, loss_ccl: 1.0220, loss_rematch: 0.1292, Base Lr: 5.71e-06
+2026-03-21 20:39:47,083 CONQUER.train INFO: Epoch[31] Iteration[500/566], loss: 1.8253, bge_loss: 0.8280, tse_loss: 0.8757, main_loss: 0.8023, loss_ccl: 0.9093, loss_rematch: 0.3069, Base Lr: 5.71e-06
+2026-03-21 20:40:09,800 CONQUER.train INFO: Epoch 31 done. Time per batch: 0.711[s] Speed: 90.0[samples/s]
+2026-03-21 20:40:09,801 CONQUER.train INFO: Validation Results - Epoch: 31
+2026-03-21 20:40:44,829 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 75.88 | 93.37 | 96.65 | 83.59 | 83.59 | 265.89743 |
+|     i2t     | 89.35 | 98.62 | 99.21 | 78.30 | 57.21 |  287.1795 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 20:40:54,031 CONQUER.train INFO: compute loss batch 0
+2026-03-21 20:41:31,738 CONQUER.train INFO: compute loss batch 100
+2026-03-21 20:42:11,935 CONQUER.train INFO: compute loss batch 200
+2026-03-21 20:42:48,637 CONQUER.train INFO: compute loss batch 300
+2026-03-21 20:43:25,841 CONQUER.train INFO: compute loss batch 400
+2026-03-21 20:43:47,979 CONQUER.train INFO: compute loss batch 500
+2026-03-21 20:43:53,618 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 20:44:38,265 CONQUER.train INFO: Epoch[32] Iteration[100/566], loss: 1.6795, bge_loss: 0.7588, tse_loss: 0.7918, main_loss: 0.9151, loss_ccl: 0.9374, loss_rematch: 0.1065, Base Lr: 5.43e-06
+2026-03-21 20:45:14,860 CONQUER.train INFO: Epoch[32] Iteration[200/566], loss: 1.7200, bge_loss: 0.7627, tse_loss: 0.8169, main_loss: 0.6509, loss_ccl: 0.8807, loss_rematch: 0.2373, Base Lr: 5.43e-06
+2026-03-21 20:45:51,719 CONQUER.train INFO: Epoch[32] Iteration[300/566], loss: 1.7487, bge_loss: 0.7866, tse_loss: 0.8283, main_loss: 2.2115, loss_ccl: 0.9998, loss_rematch: 1.5266, Base Lr: 5.43e-06
+2026-03-21 20:46:28,035 CONQUER.train INFO: Epoch[32] Iteration[400/566], loss: 1.7468, bge_loss: 0.7863, tse_loss: 0.8269, main_loss: 1.6221, loss_ccl: 0.9360, loss_rematch: 0.8026, Base Lr: 5.43e-06
+2026-03-21 20:47:04,329 CONQUER.train INFO: Epoch[32] Iteration[500/566], loss: 1.7179, bge_loss: 0.7757, tse_loss: 0.8066, main_loss: 2.2416, loss_ccl: 0.9269, loss_rematch: 0.0800, Base Lr: 5.43e-06
+2026-03-21 20:47:27,061 CONQUER.train INFO: Epoch 32 done. Time per batch: 0.710[s] Speed: 90.1[samples/s]
+2026-03-21 20:47:27,062 CONQUER.train INFO: Validation Results - Epoch: 32
+2026-03-21 20:48:03,037 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 75.36 | 93.61 | 96.67 | 83.38 | 83.38 | 265.64102 |
+|     i2t     | 87.67 | 98.42 | 99.11 | 78.48 | 58.04 |  285.2071 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 20:48:14,938 CONQUER.train INFO: compute loss batch 0
+2026-03-21 20:48:55,635 CONQUER.train INFO: compute loss batch 100
+2026-03-21 20:49:36,818 CONQUER.train INFO: compute loss batch 200
+2026-03-21 20:50:15,636 CONQUER.train INFO: compute loss batch 300
+2026-03-21 20:50:53,240 CONQUER.train INFO: compute loss batch 400
+2026-03-21 20:51:05,744 CONQUER.train INFO: compute loss batch 500
+2026-03-21 20:51:11,380 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 20:51:56,468 CONQUER.train INFO: Epoch[33] Iteration[100/566], loss: 1.8975, bge_loss: 0.8513, tse_loss: 0.9239, main_loss: 1.7388, loss_ccl: 0.9383, loss_rematch: 0.1603, Base Lr: 5.14e-06
+2026-03-21 20:52:33,271 CONQUER.train INFO: Epoch[33] Iteration[200/566], loss: 1.8601, bge_loss: 0.8469, tse_loss: 0.8991, main_loss: 2.3263, loss_ccl: 0.9961, loss_rematch: 0.3205, Base Lr: 5.14e-06
+2026-03-21 20:53:09,564 CONQUER.train INFO: Epoch[33] Iteration[300/566], loss: 1.7916, bge_loss: 0.8179, tse_loss: 0.8535, main_loss: 1.9873, loss_ccl: 0.9913, loss_rematch: 1.0413, Base Lr: 5.14e-06
+2026-03-21 20:53:46,036 CONQUER.train INFO: Epoch[33] Iteration[400/566], loss: 1.7937, bge_loss: 0.8239, tse_loss: 0.8587, main_loss: 1.4484, loss_ccl: 0.8794, loss_rematch: 0.2197, Base Lr: 5.14e-06
+2026-03-21 20:54:22,569 CONQUER.train INFO: Epoch[33] Iteration[500/566], loss: 1.7746, bge_loss: 0.8177, tse_loss: 0.8475, main_loss: 1.9617, loss_ccl: 0.9496, loss_rematch: 0.0800, Base Lr: 5.14e-06
+2026-03-21 20:54:45,610 CONQUER.train INFO: Epoch 33 done. Time per batch: 0.711[s] Speed: 90.0[samples/s]
+2026-03-21 20:54:45,610 CONQUER.train INFO: Validation Results - Epoch: 33
+2026-03-21 20:55:20,840 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.07 | 93.63 | 96.55 | 83.76 | 83.76 | 266.25247 |
+|     i2t     | 89.25 | 98.42 | 99.21 | 78.59 | 57.54 |  286.8836 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 20:55:30,518 CONQUER.train INFO: compute loss batch 0
+2026-03-21 20:56:08,832 CONQUER.train INFO: compute loss batch 100
+2026-03-21 20:56:48,533 CONQUER.train INFO: compute loss batch 200
+2026-03-21 20:57:28,935 CONQUER.train INFO: compute loss batch 300
+2026-03-21 20:58:08,533 CONQUER.train INFO: compute loss batch 400
+2026-03-21 20:58:24,541 CONQUER.train INFO: compute loss batch 500
+2026-03-21 20:58:30,216 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 20:59:15,271 CONQUER.train INFO: Epoch[34] Iteration[100/566], loss: 1.6018, bge_loss: 0.7441, tse_loss: 0.7488, main_loss: 0.8580, loss_ccl: 0.9234, loss_rematch: 0.0232, Base Lr: 4.86e-06
+2026-03-21 20:59:51,932 CONQUER.train INFO: Epoch[34] Iteration[200/566], loss: 1.6596, bge_loss: 0.7631, tse_loss: 0.7722, main_loss: 0.7834, loss_ccl: 0.8308, loss_rematch: 0.1164, Base Lr: 4.86e-06
+2026-03-21 21:00:28,875 CONQUER.train INFO: Epoch[34] Iteration[300/566], loss: 1.6887, bge_loss: 0.7772, tse_loss: 0.7920, main_loss: 0.9901, loss_ccl: 0.9823, loss_rematch: 0.6847, Base Lr: 4.86e-06
+2026-03-21 21:01:05,281 CONQUER.train INFO: Epoch[34] Iteration[400/566], loss: 1.6606, bge_loss: 0.7694, tse_loss: 0.7790, main_loss: 2.0139, loss_ccl: 0.9444, loss_rematch: 0.0010, Base Lr: 4.86e-06
+2026-03-21 21:01:41,768 CONQUER.train INFO: Epoch[34] Iteration[500/566], loss: 1.6397, bge_loss: 0.7608, tse_loss: 0.7679, main_loss: 2.0319, loss_ccl: 0.8919, loss_rematch: 0.0302, Base Lr: 4.86e-06
+2026-03-21 21:02:04,752 CONQUER.train INFO: Epoch 34 done. Time per batch: 0.713[s] Speed: 89.7[samples/s]
+2026-03-21 21:02:04,753 CONQUER.train INFO: Validation Results - Epoch: 34
+2026-03-21 21:02:40,117 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.02 | 93.57 | 96.75 | 83.74 | 83.74 | 266.33136 |
+|     i2t     | 88.36 | 98.03 | 99.21 | 78.58 | 57.73 | 285.60156 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 21:02:50,416 CONQUER.train INFO: compute loss batch 0
+2026-03-21 21:03:33,134 CONQUER.train INFO: compute loss batch 100
+2026-03-21 21:04:14,530 CONQUER.train INFO: compute loss batch 200
+2026-03-21 21:04:54,329 CONQUER.train INFO: compute loss batch 300
+2026-03-21 21:05:31,723 CONQUER.train INFO: compute loss batch 400
+2026-03-21 21:05:43,377 CONQUER.train INFO: compute loss batch 500
+2026-03-21 21:05:48,969 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 21:06:34,271 CONQUER.train INFO: Epoch[35] Iteration[100/566], loss: 1.7396, bge_loss: 0.8083, tse_loss: 0.8019, main_loss: 2.2722, loss_ccl: 0.9736, loss_rematch: 0.0747, Base Lr: 4.57e-06
+2026-03-21 21:07:11,370 CONQUER.train INFO: Epoch[35] Iteration[200/566], loss: 1.7407, bge_loss: 0.7995, tse_loss: 0.8119, main_loss: 0.7673, loss_ccl: 0.8458, loss_rematch: 0.1983, Base Lr: 4.57e-06
+2026-03-21 21:07:47,932 CONQUER.train INFO: Epoch[35] Iteration[300/566], loss: 1.6944, bge_loss: 0.7766, tse_loss: 0.7910, main_loss: 1.4178, loss_ccl: 0.9807, loss_rematch: 0.6494, Base Lr: 4.57e-06
+2026-03-21 21:08:24,260 CONQUER.train INFO: Epoch[35] Iteration[400/566], loss: 1.6814, bge_loss: 0.7709, tse_loss: 0.7850, main_loss: 1.2218, loss_ccl: 0.9466, loss_rematch: 0.0003, Base Lr: 4.57e-06
+2026-03-21 21:09:00,463 CONQUER.train INFO: Epoch[35] Iteration[500/566], loss: 1.6915, bge_loss: 0.7783, tse_loss: 0.7893, main_loss: 1.1004, loss_ccl: 0.9316, loss_rematch: 0.3975, Base Lr: 4.57e-06
+2026-03-21 21:09:23,200 CONQUER.train INFO: Epoch 35 done. Time per batch: 0.712[s] Speed: 89.9[samples/s]
+2026-03-21 21:09:23,200 CONQUER.train INFO: Validation Results - Epoch: 35
+2026-03-21 21:10:02,239 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |   rSum   |
++-------------+-------+-------+-------+-------+-------+----------+
+| CONQUER-t2i | 75.86 | 93.71 | 96.71 | 83.75 | 83.75 | 266.2722 |
+|     i2t     | 89.05 | 98.52 | 99.21 | 78.74 | 58.07 | 286.785  |
++-------------+-------+-------+-------+-------+-------+----------+
+2026-03-21 21:10:11,326 CONQUER.train INFO: compute loss batch 0
+2026-03-21 21:10:51,340 CONQUER.train INFO: compute loss batch 100
+2026-03-21 21:11:29,628 CONQUER.train INFO: compute loss batch 200
+2026-03-21 21:12:10,734 CONQUER.train INFO: compute loss batch 300
+2026-03-21 21:12:51,429 CONQUER.train INFO: compute loss batch 400
+2026-03-21 21:13:03,826 CONQUER.train INFO: compute loss batch 500
+2026-03-21 21:13:09,471 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 21:13:54,168 CONQUER.train INFO: Epoch[36] Iteration[100/566], loss: 1.7538, bge_loss: 0.8169, tse_loss: 0.8266, main_loss: 1.2682, loss_ccl: 0.8992, loss_rematch: 0.0801, Base Lr: 4.29e-06
+2026-03-21 21:14:30,820 CONQUER.train INFO: Epoch[36] Iteration[200/566], loss: 1.7394, bge_loss: 0.8061, tse_loss: 0.8218, main_loss: 1.1490, loss_ccl: 0.8317, loss_rematch: 0.2429, Base Lr: 4.29e-06
+2026-03-21 21:15:07,421 CONQUER.train INFO: Epoch[36] Iteration[300/566], loss: 1.6921, bge_loss: 0.7912, tse_loss: 0.7890, main_loss: 1.2937, loss_ccl: 0.9765, loss_rematch: 0.4758, Base Lr: 4.29e-06
+2026-03-21 21:15:43,722 CONQUER.train INFO: Epoch[36] Iteration[400/566], loss: 1.6861, bge_loss: 0.7921, tse_loss: 0.7863, main_loss: 2.3590, loss_ccl: 0.9463, loss_rematch: 0.0159, Base Lr: 4.29e-06
+2026-03-21 21:16:20,073 CONQUER.train INFO: Epoch[36] Iteration[500/566], loss: 1.6704, bge_loss: 0.7869, tse_loss: 0.7767, main_loss: 1.7909, loss_ccl: 0.9244, loss_rematch: 0.7258, Base Lr: 4.29e-06
+2026-03-21 21:16:43,106 CONQUER.train INFO: Epoch 36 done. Time per batch: 0.707[s] Speed: 90.5[samples/s]
+2026-03-21 21:16:43,106 CONQUER.train INFO: Validation Results - Epoch: 36
+2026-03-21 21:17:19,123 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 75.90 | 93.96 | 96.47 | 83.71 | 83.71 | 266.33136 |
+|     i2t     | 89.45 | 98.42 | 99.31 | 78.57 | 57.82 | 287.17947 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 21:17:28,842 CONQUER.train INFO: compute loss batch 0
+2026-03-21 21:18:08,635 CONQUER.train INFO: compute loss batch 100
+2026-03-21 21:18:46,834 CONQUER.train INFO: compute loss batch 200
+2026-03-21 21:19:25,938 CONQUER.train INFO: compute loss batch 300
+2026-03-21 21:20:05,417 CONQUER.train INFO: compute loss batch 400
+2026-03-21 21:20:22,642 CONQUER.train INFO: compute loss batch 500
+2026-03-21 21:20:28,471 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 21:21:13,769 CONQUER.train INFO: Epoch[37] Iteration[100/566], loss: 1.6632, bge_loss: 0.7876, tse_loss: 0.7823, main_loss: 1.4221, loss_ccl: 0.9339, loss_rematch: 0.3313, Base Lr: 4.01e-06
+2026-03-21 21:21:50,563 CONQUER.train INFO: Epoch[37] Iteration[200/566], loss: 1.7441, bge_loss: 0.8153, tse_loss: 0.8179, main_loss: 0.7614, loss_ccl: 0.8881, loss_rematch: 0.0179, Base Lr: 4.01e-06
+2026-03-21 21:22:27,670 CONQUER.train INFO: Epoch[37] Iteration[300/566], loss: 1.7249, bge_loss: 0.8068, tse_loss: 0.8160, main_loss: 1.2499, loss_ccl: 0.9325, loss_rematch: 0.7630, Base Lr: 4.01e-06
+2026-03-21 21:23:04,164 CONQUER.train INFO: Epoch[37] Iteration[400/566], loss: 1.6829, bge_loss: 0.7851, tse_loss: 0.7983, main_loss: 1.2610, loss_ccl: 0.8574, loss_rematch: 0.0443, Base Lr: 4.01e-06
+2026-03-21 21:23:40,635 CONQUER.train INFO: Epoch[37] Iteration[500/566], loss: 1.6514, bge_loss: 0.7698, tse_loss: 0.7864, main_loss: 3.5155, loss_ccl: 0.9526, loss_rematch: 0.0036, Base Lr: 4.01e-06
+2026-03-21 21:24:03,398 CONQUER.train INFO: Epoch 37 done. Time per batch: 0.714[s] Speed: 89.7[samples/s]
+2026-03-21 21:24:03,398 CONQUER.train INFO: Validation Results - Epoch: 37
+2026-03-21 21:24:38,318 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 75.72 | 93.57 | 96.55 | 83.66 | 83.66 | 265.83826 |
+|     i2t     | 88.76 | 98.32 | 99.11 | 78.52 | 57.89 |  286.1933 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 21:24:46,630 CONQUER.train INFO: compute loss batch 0
+2026-03-21 21:25:28,729 CONQUER.train INFO: compute loss batch 100
+2026-03-21 21:26:10,019 CONQUER.train INFO: compute loss batch 200
+2026-03-21 21:26:48,620 CONQUER.train INFO: compute loss batch 300
+2026-03-21 21:27:29,530 CONQUER.train INFO: compute loss batch 400
+2026-03-21 21:27:42,572 CONQUER.train INFO: compute loss batch 500
+2026-03-21 21:27:48,167 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 21:28:32,976 CONQUER.train INFO: Epoch[38] Iteration[100/566], loss: 1.6406, bge_loss: 0.7590, tse_loss: 0.7783, main_loss: 0.4961, loss_ccl: 0.9391, loss_rematch: 0.0527, Base Lr: 3.73e-06
+2026-03-21 21:29:09,528 CONQUER.train INFO: Epoch[38] Iteration[200/566], loss: 1.6411, bge_loss: 0.7676, tse_loss: 0.7656, main_loss: 2.0247, loss_ccl: 0.8820, loss_rematch: 0.1686, Base Lr: 3.73e-06
+2026-03-21 21:29:45,937 CONQUER.train INFO: Epoch[38] Iteration[300/566], loss: 1.6580, bge_loss: 0.7826, tse_loss: 0.7766, main_loss: 1.1368, loss_ccl: 0.9415, loss_rematch: 0.5876, Base Lr: 3.73e-06
+2026-03-21 21:30:22,062 CONQUER.train INFO: Epoch[38] Iteration[400/566], loss: 1.6328, bge_loss: 0.7744, tse_loss: 0.7661, main_loss: 0.3833, loss_ccl: 0.9251, loss_rematch: 0.2435, Base Lr: 3.73e-06
+2026-03-21 21:30:58,570 CONQUER.train INFO: Epoch[38] Iteration[500/566], loss: 1.6147, bge_loss: 0.7638, tse_loss: 0.7627, main_loss: 1.3063, loss_ccl: 0.9189, loss_rematch: 0.0000, Base Lr: 3.73e-06
+2026-03-21 21:31:21,489 CONQUER.train INFO: Epoch 38 done. Time per batch: 0.712[s] Speed: 89.9[samples/s]
+2026-03-21 21:31:21,490 CONQUER.train INFO: Validation Results - Epoch: 38
+2026-03-21 21:31:57,344 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 75.70 | 93.59 | 96.61 | 83.66 | 83.66 | 265.89746 |
+|     i2t     | 88.86 | 98.52 | 99.21 | 78.64 | 58.18 | 286.58777 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 21:32:06,419 CONQUER.train INFO: compute loss batch 0
+2026-03-21 21:32:47,117 CONQUER.train INFO: compute loss batch 100
+2026-03-21 21:33:27,617 CONQUER.train INFO: compute loss batch 200
+2026-03-21 21:34:07,619 CONQUER.train INFO: compute loss batch 300
+2026-03-21 21:34:47,918 CONQUER.train INFO: compute loss batch 400
+2026-03-21 21:35:02,038 CONQUER.train INFO: compute loss batch 500
+2026-03-21 21:35:07,751 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 21:35:52,683 CONQUER.train INFO: Epoch[39] Iteration[100/566], loss: 1.5800, bge_loss: 0.7170, tse_loss: 0.7575, main_loss: 1.4790, loss_ccl: 0.9227, loss_rematch: 0.4812, Base Lr: 3.45e-06
+2026-03-21 21:36:29,422 CONQUER.train INFO: Epoch[39] Iteration[200/566], loss: 1.6330, bge_loss: 0.7501, tse_loss: 0.7672, main_loss: 2.0437, loss_ccl: 0.8500, loss_rematch: 0.0553, Base Lr: 3.45e-06
+2026-03-21 21:37:05,927 CONQUER.train INFO: Epoch[39] Iteration[300/566], loss: 1.5829, bge_loss: 0.7293, tse_loss: 0.7455, main_loss: 1.6712, loss_ccl: 0.9382, loss_rematch: 0.4886, Base Lr: 3.45e-06
+2026-03-21 21:37:42,573 CONQUER.train INFO: Epoch[39] Iteration[400/566], loss: 1.5310, bge_loss: 0.7072, tse_loss: 0.7237, main_loss: 1.7396, loss_ccl: 0.9825, loss_rematch: 0.0808, Base Lr: 3.45e-06
+2026-03-21 21:38:19,029 CONQUER.train INFO: Epoch[39] Iteration[500/566], loss: 1.5251, bge_loss: 0.7079, tse_loss: 0.7190, main_loss: 1.3536, loss_ccl: 0.9526, loss_rematch: 0.6584, Base Lr: 3.45e-06
+2026-03-21 21:38:41,783 CONQUER.train INFO: Epoch 39 done. Time per batch: 0.714[s] Speed: 89.6[samples/s]
+2026-03-21 21:38:41,783 CONQUER.train INFO: Validation Results - Epoch: 39
+2026-03-21 21:39:15,722 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.09 | 93.79 | 96.59 | 83.89 | 83.89 | 266.46942 |
+|     i2t     | 88.95 | 98.62 | 99.31 | 78.94 | 58.65 | 286.88364 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 21:39:24,936 CONQUER.train INFO: compute loss batch 0
+2026-03-21 21:40:06,938 CONQUER.train INFO: compute loss batch 100
+2026-03-21 21:40:45,935 CONQUER.train INFO: compute loss batch 200
+2026-03-21 21:41:24,934 CONQUER.train INFO: compute loss batch 300
+2026-03-21 21:42:04,131 CONQUER.train INFO: compute loss batch 400
+2026-03-21 21:42:22,461 CONQUER.train INFO: compute loss batch 500
+2026-03-21 21:42:28,229 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 21:43:13,364 CONQUER.train INFO: Epoch[40] Iteration[100/566], loss: 1.5393, bge_loss: 0.7103, tse_loss: 0.7298, main_loss: 0.6167, loss_ccl: 0.8970, loss_rematch: 0.7696, Base Lr: 3.19e-06
+2026-03-21 21:43:50,982 CONQUER.train INFO: Epoch[40] Iteration[200/566], loss: 1.4955, bge_loss: 0.6884, tse_loss: 0.6959, main_loss: 0.0156, loss_ccl: 0.8487, loss_rematch: 0.5691, Base Lr: 3.19e-06
+2026-03-21 21:44:28,070 CONQUER.train INFO: Epoch[40] Iteration[300/566], loss: 1.4868, bge_loss: 0.6884, tse_loss: 0.6922, main_loss: 1.4769, loss_ccl: 0.9315, loss_rematch: 0.4838, Base Lr: 3.19e-06
+2026-03-21 21:45:05,031 CONQUER.train INFO: Epoch[40] Iteration[400/566], loss: 1.4887, bge_loss: 0.6971, tse_loss: 0.6941, main_loss: 0.8311, loss_ccl: 0.9168, loss_rematch: 0.0919, Base Lr: 3.19e-06
+2026-03-21 21:45:41,874 CONQUER.train INFO: Epoch[40] Iteration[500/566], loss: 1.4998, bge_loss: 0.7019, tse_loss: 0.7030, main_loss: 1.3524, loss_ccl: 0.9348, loss_rematch: 0.7715, Base Lr: 3.19e-06
+2026-03-21 21:46:04,788 CONQUER.train INFO: Epoch 40 done. Time per batch: 0.723[s] Speed: 88.6[samples/s]
+2026-03-21 21:46:04,788 CONQUER.train INFO: Validation Results - Epoch: 40
+2026-03-21 21:46:40,038 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.33 | 93.65 | 96.51 | 83.97 | 83.97 | 266.48917 |
+|     i2t     | 88.07 | 98.72 | 99.31 | 78.42 | 58.09 | 286.09467 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 21:46:55,822 CONQUER.train INFO: compute loss batch 0
+2026-03-21 21:47:36,334 CONQUER.train INFO: compute loss batch 100
+2026-03-21 21:48:16,027 CONQUER.train INFO: compute loss batch 200
+2026-03-21 21:48:53,927 CONQUER.train INFO: compute loss batch 300
+2026-03-21 21:49:31,949 CONQUER.train INFO: compute loss batch 400
+2026-03-21 21:49:44,324 CONQUER.train INFO: compute loss batch 500
+2026-03-21 21:49:49,865 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 21:50:35,442 CONQUER.train INFO: Epoch[41] Iteration[100/566], loss: 1.5998, bge_loss: 0.7797, tse_loss: 0.7433, main_loss: 0.8717, loss_ccl: 0.9218, loss_rematch: 0.2854, Base Lr: 2.92e-06
+2026-03-21 21:51:12,768 CONQUER.train INFO: Epoch[41] Iteration[200/566], loss: 1.5964, bge_loss: 0.7710, tse_loss: 0.7403, main_loss: 0.6310, loss_ccl: 0.8666, loss_rematch: 0.0032, Base Lr: 2.92e-06
+2026-03-21 21:51:50,372 CONQUER.train INFO: Epoch[41] Iteration[300/566], loss: 1.5762, bge_loss: 0.7583, tse_loss: 0.7280, main_loss: 2.5017, loss_ccl: 1.0167, loss_rematch: 0.9112, Base Lr: 2.92e-06
+2026-03-21 21:52:27,479 CONQUER.train INFO: Epoch[41] Iteration[400/566], loss: 1.5753, bge_loss: 0.7608, tse_loss: 0.7312, main_loss: 0.9059, loss_ccl: 0.9362, loss_rematch: 0.1359, Base Lr: 2.92e-06
+2026-03-21 21:53:04,566 CONQUER.train INFO: Epoch[41] Iteration[500/566], loss: 1.5851, bge_loss: 0.7663, tse_loss: 0.7365, main_loss: 2.3714, loss_ccl: 0.9547, loss_rematch: 0.8425, Base Lr: 2.92e-06
+2026-03-21 21:53:27,779 CONQUER.train INFO: Epoch 41 done. Time per batch: 0.710[s] Speed: 90.1[samples/s]
+2026-03-21 21:53:27,780 CONQUER.train INFO: Validation Results - Epoch: 41
+2026-03-21 21:54:06,337 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |   rSum   |
++-------------+-------+-------+-------+-------+-------+----------+
+| CONQUER-t2i | 76.31 | 93.77 | 96.55 | 83.98 | 83.98 | 266.6272 |
+|     i2t     | 88.56 | 98.22 | 99.41 | 78.61 | 58.04 | 286.1933 |
++-------------+-------+-------+-------+-------+-------+----------+
+2026-03-21 21:54:16,417 CONQUER.train INFO: compute loss batch 0
+2026-03-21 21:54:56,617 CONQUER.train INFO: compute loss batch 100
+2026-03-21 21:55:37,026 CONQUER.train INFO: compute loss batch 200
+2026-03-21 21:56:16,726 CONQUER.train INFO: compute loss batch 300
+2026-03-21 21:56:56,233 CONQUER.train INFO: compute loss batch 400
+2026-03-21 21:57:06,833 CONQUER.train INFO: compute loss batch 500
+2026-03-21 21:57:12,421 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 21:57:57,320 CONQUER.train INFO: Epoch[42] Iteration[100/566], loss: 1.5062, bge_loss: 0.7240, tse_loss: 0.7043, main_loss: 1.2607, loss_ccl: 0.9345, loss_rematch: 0.0000, Base Lr: 2.67e-06
+2026-03-21 21:58:34,068 CONQUER.train INFO: Epoch[42] Iteration[200/566], loss: 1.5098, bge_loss: 0.7203, tse_loss: 0.7012, main_loss: 1.3166, loss_ccl: 0.8866, loss_rematch: 0.4514, Base Lr: 2.67e-06
+2026-03-21 21:59:10,882 CONQUER.train INFO: Epoch[42] Iteration[300/566], loss: 1.4735, bge_loss: 0.7102, tse_loss: 0.6792, main_loss: 1.2610, loss_ccl: 0.8923, loss_rematch: 0.9762, Base Lr: 2.67e-06
+2026-03-21 21:59:47,579 CONQUER.train INFO: Epoch[42] Iteration[400/566], loss: 1.5155, bge_loss: 0.7265, tse_loss: 0.7035, main_loss: 1.1030, loss_ccl: 0.9748, loss_rematch: 0.0076, Base Lr: 2.67e-06
+2026-03-21 22:00:24,061 CONQUER.train INFO: Epoch[42] Iteration[500/566], loss: 1.5245, bge_loss: 0.7312, tse_loss: 0.7074, main_loss: 0.5367, loss_ccl: 0.8850, loss_rematch: 0.1144, Base Lr: 2.67e-06
+2026-03-21 22:00:47,127 CONQUER.train INFO: Epoch 42 done. Time per batch: 0.708[s] Speed: 90.4[samples/s]
+2026-03-21 22:00:47,128 CONQUER.train INFO: Validation Results - Epoch: 42
+2026-03-21 22:01:22,619 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |   rSum   |
++-------------+-------+-------+-------+-------+-------+----------+
+| CONQUER-t2i | 76.11 | 93.67 | 96.67 | 83.85 | 83.85 | 266.4497 |
+|     i2t     | 89.05 | 98.42 | 99.21 | 78.71 | 58.06 | 286.6864 |
++-------------+-------+-------+-------+-------+-------+----------+
+2026-03-21 22:01:32,035 CONQUER.train INFO: compute loss batch 0
+2026-03-21 22:02:13,619 CONQUER.train INFO: compute loss batch 100
+2026-03-21 22:02:57,335 CONQUER.train INFO: compute loss batch 200
+2026-03-21 22:03:37,435 CONQUER.train INFO: compute loss batch 300
+2026-03-21 22:04:16,430 CONQUER.train INFO: compute loss batch 400
+2026-03-21 22:04:25,733 CONQUER.train INFO: compute loss batch 500
+2026-03-21 22:04:31,278 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 22:05:15,823 CONQUER.train INFO: Epoch[43] Iteration[100/566], loss: 1.4123, bge_loss: 0.6816, tse_loss: 0.6483, main_loss: 0.8406, loss_ccl: 0.9412, loss_rematch: 0.0840, Base Lr: 2.42e-06
+2026-03-21 22:05:52,821 CONQUER.train INFO: Epoch[43] Iteration[200/566], loss: 1.3931, bge_loss: 0.6634, tse_loss: 0.6422, main_loss: 0.6963, loss_ccl: 0.8633, loss_rematch: 0.0318, Base Lr: 2.42e-06
+2026-03-21 22:06:29,162 CONQUER.train INFO: Epoch[43] Iteration[300/566], loss: 1.4391, bge_loss: 0.6948, tse_loss: 0.6615, main_loss: 2.3258, loss_ccl: 1.0800, loss_rematch: 0.9425, Base Lr: 2.42e-06
+2026-03-21 22:07:05,620 CONQUER.train INFO: Epoch[43] Iteration[400/566], loss: 1.4614, bge_loss: 0.7087, tse_loss: 0.6697, main_loss: 0.7574, loss_ccl: 0.8787, loss_rematch: 0.0926, Base Lr: 2.42e-06
+2026-03-21 22:07:41,827 CONQUER.train INFO: Epoch[43] Iteration[500/566], loss: 1.4376, bge_loss: 0.6972, tse_loss: 0.6572, main_loss: 1.2665, loss_ccl: 0.9019, loss_rematch: 0.2629, Base Lr: 2.42e-06
+2026-03-21 22:08:04,578 CONQUER.train INFO: Epoch 43 done. Time per batch: 0.710[s] Speed: 90.1[samples/s]
+2026-03-21 22:08:04,578 CONQUER.train INFO: Validation Results - Epoch: 43
+2026-03-21 22:08:40,350 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.49 | 93.79 | 96.61 | 84.14 | 84.14 | 266.88364 |
+|     i2t     | 87.97 | 98.62 | 99.31 | 78.73 | 58.34 | 285.89743 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 22:08:55,424 CONQUER.train INFO: compute loss batch 0
+2026-03-21 22:09:37,333 CONQUER.train INFO: compute loss batch 100
+2026-03-21 22:10:15,742 CONQUER.train INFO: compute loss batch 200
+2026-03-21 22:10:56,924 CONQUER.train INFO: compute loss batch 300
+2026-03-21 22:11:35,741 CONQUER.train INFO: compute loss batch 400
+2026-03-21 22:11:45,482 CONQUER.train INFO: compute loss batch 500
+2026-03-21 22:11:51,269 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 22:12:36,527 CONQUER.train INFO: Epoch[44] Iteration[100/566], loss: 1.4080, bge_loss: 0.6730, tse_loss: 0.6532, main_loss: 0.6055, loss_ccl: 0.9181, loss_rematch: 0.0007, Base Lr: 2.18e-06
+2026-03-21 22:13:13,676 CONQUER.train INFO: Epoch[44] Iteration[200/566], loss: 1.3983, bge_loss: 0.6673, tse_loss: 0.6368, main_loss: 0.3832, loss_ccl: 0.8386, loss_rematch: 0.0099, Base Lr: 2.18e-06
+2026-03-21 22:13:50,184 CONQUER.train INFO: Epoch[44] Iteration[300/566], loss: 1.3865, bge_loss: 0.6603, tse_loss: 0.6320, main_loss: 1.9722, loss_ccl: 1.0057, loss_rematch: 1.0600, Base Lr: 2.18e-06
+2026-03-21 22:14:26,716 CONQUER.train INFO: Epoch[44] Iteration[400/566], loss: 1.4153, bge_loss: 0.6798, tse_loss: 0.6512, main_loss: 1.2796, loss_ccl: 0.8782, loss_rematch: 0.0070, Base Lr: 2.18e-06
+2026-03-21 22:15:02,973 CONQUER.train INFO: Epoch[44] Iteration[500/566], loss: 1.4257, bge_loss: 0.6855, tse_loss: 0.6585, main_loss: 2.1026, loss_ccl: 0.9449, loss_rematch: 0.3649, Base Lr: 2.18e-06
+2026-03-21 22:15:25,570 CONQUER.train INFO: Epoch 44 done. Time per batch: 0.706[s] Speed: 90.6[samples/s]
+2026-03-21 22:15:25,570 CONQUER.train INFO: Validation Results - Epoch: 44
+2026-03-21 22:16:00,927 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |   rSum   |
++-------------+-------+-------+-------+-------+-------+----------+
+| CONQUER-t2i | 76.51 | 93.93 | 96.59 | 84.13 | 84.13 | 267.0217 |
+|     i2t     | 88.36 | 98.52 | 99.31 | 78.90 | 58.42 | 286.1933 |
++-------------+-------+-------+-------+-------+-------+----------+
+2026-03-21 22:16:16,136 CONQUER.train INFO: compute loss batch 0
+2026-03-21 22:16:57,442 CONQUER.train INFO: compute loss batch 100
+2026-03-21 22:17:37,731 CONQUER.train INFO: compute loss batch 200
+2026-03-21 22:18:18,235 CONQUER.train INFO: compute loss batch 300
+2026-03-21 22:18:56,389 CONQUER.train INFO: compute loss batch 400
+2026-03-21 22:19:05,530 CONQUER.train INFO: compute loss batch 500
+2026-03-21 22:19:11,259 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 22:19:56,057 CONQUER.train INFO: Epoch[45] Iteration[100/566], loss: 1.5555, bge_loss: 0.7545, tse_loss: 0.7213, main_loss: 0.9427, loss_ccl: 0.8853, loss_rematch: 0.0000, Base Lr: 1.95e-06
+2026-03-21 22:20:32,917 CONQUER.train INFO: Epoch[45] Iteration[200/566], loss: 1.5167, bge_loss: 0.7170, tse_loss: 0.7040, main_loss: 0.1815, loss_ccl: 0.7963, loss_rematch: 0.1174, Base Lr: 1.95e-06
+2026-03-21 22:21:09,484 CONQUER.train INFO: Epoch[45] Iteration[300/566], loss: 1.5231, bge_loss: 0.7245, tse_loss: 0.7027, main_loss: 0.5862, loss_ccl: 0.8813, loss_rematch: 0.5209, Base Lr: 1.95e-06
+2026-03-21 22:21:46,075 CONQUER.train INFO: Epoch[45] Iteration[400/566], loss: 1.4874, bge_loss: 0.7112, tse_loss: 0.6880, main_loss: 2.0638, loss_ccl: 0.9138, loss_rematch: 0.0313, Base Lr: 1.95e-06
+2026-03-21 22:22:22,581 CONQUER.train INFO: Epoch[45] Iteration[500/566], loss: 1.4995, bge_loss: 0.7193, tse_loss: 0.6951, main_loss: 1.2020, loss_ccl: 0.9389, loss_rematch: 0.0013, Base Lr: 1.95e-06
+2026-03-21 22:22:45,271 CONQUER.train INFO: Epoch 45 done. Time per batch: 0.704[s] Speed: 91.0[samples/s]
+2026-03-21 22:22:45,272 CONQUER.train INFO: Validation Results - Epoch: 45
+2026-03-21 22:23:21,618 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.59 | 94.02 | 96.69 | 84.19 | 84.19 | 267.29782 |
+|     i2t     | 88.56 | 98.52 | 99.21 | 78.89 | 58.59 | 286.29193 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 22:23:35,534 CONQUER.train INFO: compute loss batch 0
+2026-03-21 22:24:16,937 CONQUER.train INFO: compute loss batch 100
+2026-03-21 22:24:54,333 CONQUER.train INFO: compute loss batch 200
+2026-03-21 22:25:34,742 CONQUER.train INFO: compute loss batch 300
+2026-03-21 22:26:13,434 CONQUER.train INFO: compute loss batch 400
+2026-03-21 22:26:24,639 CONQUER.train INFO: compute loss batch 500
+2026-03-21 22:26:30,272 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 22:27:15,444 CONQUER.train INFO: Epoch[46] Iteration[100/566], loss: 1.5498, bge_loss: 0.7589, tse_loss: 0.7111, main_loss: 3.1549, loss_ccl: 0.9845, loss_rematch: 0.1060, Base Lr: 1.73e-06
+2026-03-21 22:27:52,438 CONQUER.train INFO: Epoch[46] Iteration[200/566], loss: 1.5048, bge_loss: 0.7390, tse_loss: 0.6796, main_loss: 2.0860, loss_ccl: 0.9196, loss_rematch: 0.3691, Base Lr: 1.73e-06
+2026-03-21 22:28:28,968 CONQUER.train INFO: Epoch[46] Iteration[300/566], loss: 1.4906, bge_loss: 0.7334, tse_loss: 0.6732, main_loss: 1.5964, loss_ccl: 0.9834, loss_rematch: 1.0787, Base Lr: 1.73e-06
+2026-03-21 22:29:05,539 CONQUER.train INFO: Epoch[46] Iteration[400/566], loss: 1.4714, bge_loss: 0.7216, tse_loss: 0.6656, main_loss: 2.2289, loss_ccl: 0.9020, loss_rematch: 0.0911, Base Lr: 1.73e-06
+2026-03-21 22:29:42,266 CONQUER.train INFO: Epoch[46] Iteration[500/566], loss: 1.4733, bge_loss: 0.7244, tse_loss: 0.6660, main_loss: 2.4858, loss_ccl: 0.9878, loss_rematch: 0.5311, Base Lr: 1.73e-06
+2026-03-21 22:30:04,972 CONQUER.train INFO: Epoch 46 done. Time per batch: 0.704[s] Speed: 91.0[samples/s]
+2026-03-21 22:30:04,972 CONQUER.train INFO: Validation Results - Epoch: 46
+2026-03-21 22:30:39,432 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.49 | 93.96 | 96.69 | 84.19 | 84.19 | 267.14005 |
+|     i2t     | 88.86 | 98.42 | 99.31 | 78.76 | 58.27 | 286.58777 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 22:30:48,223 CONQUER.train INFO: compute loss batch 0
+2026-03-21 22:31:28,021 CONQUER.train INFO: compute loss batch 100
+2026-03-21 22:32:08,430 CONQUER.train INFO: compute loss batch 200
+2026-03-21 22:32:53,240 CONQUER.train INFO: compute loss batch 300
+2026-03-21 22:33:33,939 CONQUER.train INFO: compute loss batch 400
+2026-03-21 22:33:44,439 CONQUER.train INFO: compute loss batch 500
+2026-03-21 22:33:50,172 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 22:34:35,262 CONQUER.train INFO: Epoch[47] Iteration[100/566], loss: 1.5555, bge_loss: 0.7845, tse_loss: 0.6899, main_loss: 1.2942, loss_ccl: 0.9524, loss_rematch: 0.0558, Base Lr: 1.52e-06
+2026-03-21 22:35:11,936 CONQUER.train INFO: Epoch[47] Iteration[200/566], loss: 1.5675, bge_loss: 0.7769, tse_loss: 0.7094, main_loss: 0.1531, loss_ccl: 0.8302, loss_rematch: 0.7562, Base Lr: 1.52e-06
+2026-03-21 22:35:48,568 CONQUER.train INFO: Epoch[47] Iteration[300/566], loss: 1.5323, bge_loss: 0.7579, tse_loss: 0.6949, main_loss: 0.8815, loss_ccl: 0.9313, loss_rematch: 1.0541, Base Lr: 1.52e-06
+2026-03-21 22:36:25,173 CONQUER.train INFO: Epoch[47] Iteration[400/566], loss: 1.5179, bge_loss: 0.7484, tse_loss: 0.6944, main_loss: 2.7708, loss_ccl: 0.9927, loss_rematch: 0.0357, Base Lr: 1.52e-06
+2026-03-21 22:37:01,721 CONQUER.train INFO: Epoch[47] Iteration[500/566], loss: 1.5047, bge_loss: 0.7419, tse_loss: 0.6866, main_loss: 2.3331, loss_ccl: 0.9596, loss_rematch: 0.2949, Base Lr: 1.52e-06
+2026-03-21 22:37:24,423 CONQUER.train INFO: Epoch 47 done. Time per batch: 0.715[s] Speed: 89.5[samples/s]
+2026-03-21 22:37:24,423 CONQUER.train INFO: Validation Results - Epoch: 47
+2026-03-21 22:37:59,124 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.82 | 93.93 | 96.65 | 84.34 | 84.34 | 267.39645 |
+|     i2t     | 88.95 | 98.42 | 99.31 | 78.81 | 58.54 |  286.6864 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 22:38:12,935 CONQUER.train INFO: compute loss batch 0
+2026-03-21 22:38:53,739 CONQUER.train INFO: compute loss batch 100
+2026-03-21 22:39:36,031 CONQUER.train INFO: compute loss batch 200
+2026-03-21 22:40:15,834 CONQUER.train INFO: compute loss batch 300
+2026-03-21 22:40:53,634 CONQUER.train INFO: compute loss batch 400
+2026-03-21 22:41:03,234 CONQUER.train INFO: compute loss batch 500
+2026-03-21 22:41:08,942 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 22:41:53,586 CONQUER.train INFO: Epoch[48] Iteration[100/566], loss: 1.5515, bge_loss: 0.7600, tse_loss: 0.7076, main_loss: 2.6637, loss_ccl: 1.0101, loss_rematch: 0.0506, Base Lr: 1.32e-06
+2026-03-21 22:42:30,370 CONQUER.train INFO: Epoch[48] Iteration[200/566], loss: 1.4718, bge_loss: 0.7151, tse_loss: 0.6689, main_loss: 1.1767, loss_ccl: 0.8853, loss_rematch: 0.0032, Base Lr: 1.32e-06
+2026-03-21 22:43:06,879 CONQUER.train INFO: Epoch[48] Iteration[300/566], loss: 1.4641, bge_loss: 0.7104, tse_loss: 0.6645, main_loss: 0.5095, loss_ccl: 0.9173, loss_rematch: 0.1887, Base Lr: 1.32e-06
+2026-03-21 22:43:43,267 CONQUER.train INFO: Epoch[48] Iteration[400/566], loss: 1.4472, bge_loss: 0.7068, tse_loss: 0.6593, main_loss: 0.5264, loss_ccl: 0.8451, loss_rematch: 0.0001, Base Lr: 1.32e-06
+2026-03-21 22:44:19,526 CONQUER.train INFO: Epoch[48] Iteration[500/566], loss: 1.4320, bge_loss: 0.6999, tse_loss: 0.6524, main_loss: 1.4468, loss_ccl: 0.9210, loss_rematch: 0.1685, Base Lr: 1.32e-06
+2026-03-21 22:44:42,254 CONQUER.train INFO: Epoch 48 done. Time per batch: 0.703[s] Speed: 91.0[samples/s]
+2026-03-21 22:44:42,255 CONQUER.train INFO: Validation Results - Epoch: 48
+2026-03-21 22:45:18,239 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.61 | 94.00 | 96.61 | 84.24 | 84.24 | 267.21893 |
+|     i2t     | 88.46 | 98.42 | 99.31 | 78.99 | 58.49 |  286.1933 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 22:45:27,332 CONQUER.train INFO: compute loss batch 0
+2026-03-21 22:46:06,424 CONQUER.train INFO: compute loss batch 100
+2026-03-21 22:46:48,225 CONQUER.train INFO: compute loss batch 200
+2026-03-21 22:47:29,419 CONQUER.train INFO: compute loss batch 300
+2026-03-21 22:48:11,741 CONQUER.train INFO: compute loss batch 400
+2026-03-21 22:48:21,729 CONQUER.train INFO: compute loss batch 500
+2026-03-21 22:48:27,356 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 22:49:12,477 CONQUER.train INFO: Epoch[49] Iteration[100/566], loss: 1.3412, bge_loss: 0.6541, tse_loss: 0.6094, main_loss: 1.6127, loss_ccl: 0.9629, loss_rematch: 0.1506, Base Lr: 1.13e-06
+2026-03-21 22:49:49,830 CONQUER.train INFO: Epoch[49] Iteration[200/566], loss: 1.3909, bge_loss: 0.6703, tse_loss: 0.6363, main_loss: 2.4219, loss_ccl: 0.9301, loss_rematch: 0.0494, Base Lr: 1.13e-06
+2026-03-21 22:50:26,539 CONQUER.train INFO: Epoch[49] Iteration[300/566], loss: 1.3978, bge_loss: 0.6809, tse_loss: 0.6346, main_loss: 0.6655, loss_ccl: 0.8579, loss_rematch: 0.4817, Base Lr: 1.13e-06
+2026-03-21 22:51:03,075 CONQUER.train INFO: Epoch[49] Iteration[400/566], loss: 1.4033, bge_loss: 0.6875, tse_loss: 0.6384, main_loss: 1.7015, loss_ccl: 0.9303, loss_rematch: 0.0066, Base Lr: 1.13e-06
+2026-03-21 22:51:39,724 CONQUER.train INFO: Epoch[49] Iteration[500/566], loss: 1.4053, bge_loss: 0.6885, tse_loss: 0.6422, main_loss: 2.0464, loss_ccl: 0.9660, loss_rematch: 0.1315, Base Lr: 1.13e-06
+2026-03-21 22:52:02,804 CONQUER.train INFO: Epoch 49 done. Time per batch: 0.714[s] Speed: 89.6[samples/s]
+2026-03-21 22:52:02,804 CONQUER.train INFO: Validation Results - Epoch: 49
+2026-03-21 22:52:39,130 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.59 | 94.02 | 96.55 | 84.22 | 84.22 | 267.15976 |
+|     i2t     | 88.66 | 98.32 | 99.41 | 78.93 | 58.44 | 286.39053 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 22:52:48,329 CONQUER.train INFO: compute loss batch 0
+2026-03-21 22:53:27,233 CONQUER.train INFO: compute loss batch 100
+2026-03-21 22:54:05,717 CONQUER.train INFO: compute loss batch 200
+2026-03-21 22:54:44,240 CONQUER.train INFO: compute loss batch 300
+2026-03-21 22:55:24,722 CONQUER.train INFO: compute loss batch 400
+2026-03-21 22:55:38,480 CONQUER.train INFO: compute loss batch 500
+2026-03-21 22:55:44,176 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 22:56:29,321 CONQUER.train INFO: Epoch[50] Iteration[100/566], loss: 1.4870, bge_loss: 0.7383, tse_loss: 0.6676, main_loss: 0.7487, loss_ccl: 0.8344, loss_rematch: 0.0000, Base Lr: 9.55e-07
+2026-03-21 22:57:06,123 CONQUER.train INFO: Epoch[50] Iteration[200/566], loss: 1.5053, bge_loss: 0.7356, tse_loss: 0.6808, main_loss: 0.9756, loss_ccl: 0.8257, loss_rematch: 0.0709, Base Lr: 9.55e-07
+2026-03-21 22:57:43,272 CONQUER.train INFO: Epoch[50] Iteration[300/566], loss: 1.4849, bge_loss: 0.7293, tse_loss: 0.6700, main_loss: 0.6860, loss_ccl: 0.9313, loss_rematch: 0.0264, Base Lr: 9.55e-07
+2026-03-21 22:58:20,020 CONQUER.train INFO: Epoch[50] Iteration[400/566], loss: 1.4640, bge_loss: 0.7206, tse_loss: 0.6592, main_loss: 0.8397, loss_ccl: 0.8720, loss_rematch: 0.0027, Base Lr: 9.55e-07
+2026-03-21 22:58:56,775 CONQUER.train INFO: Epoch[50] Iteration[500/566], loss: 1.4650, bge_loss: 0.7205, tse_loss: 0.6596, main_loss: 2.4192, loss_ccl: 0.9405, loss_rematch: 0.0275, Base Lr: 9.55e-07
+2026-03-21 22:59:19,660 CONQUER.train INFO: Epoch 50 done. Time per batch: 0.707[s] Speed: 90.5[samples/s]
+2026-03-21 22:59:19,660 CONQUER.train INFO: Validation Results - Epoch: 50
+2026-03-21 22:59:57,036 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.45 | 94.00 | 96.61 | 84.12 | 84.12 | 267.06116 |
+|     i2t     | 88.46 | 98.52 | 99.41 | 78.83 | 58.41 | 286.39053 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 23:00:06,424 CONQUER.train INFO: compute loss batch 0
+2026-03-21 23:00:45,936 CONQUER.train INFO: compute loss batch 100
+2026-03-21 23:01:25,839 CONQUER.train INFO: compute loss batch 200
+2026-03-21 23:02:05,433 CONQUER.train INFO: compute loss batch 300
+2026-03-21 23:02:45,531 CONQUER.train INFO: compute loss batch 400
+2026-03-21 23:03:00,965 CONQUER.train INFO: compute loss batch 500
+2026-03-21 23:03:06,674 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 23:03:51,786 CONQUER.train INFO: Epoch[51] Iteration[100/566], loss: 1.3731, bge_loss: 0.6571, tse_loss: 0.6280, main_loss: 0.6196, loss_ccl: 0.9178, loss_rematch: 0.0088, Base Lr: 7.94e-07
+2026-03-21 23:04:28,532 CONQUER.train INFO: Epoch[51] Iteration[200/566], loss: 1.4307, bge_loss: 0.6870, tse_loss: 0.6516, main_loss: 0.4983, loss_ccl: 0.8218, loss_rematch: 0.0467, Base Lr: 7.94e-07
+2026-03-21 23:05:05,171 CONQUER.train INFO: Epoch[51] Iteration[300/566], loss: 1.4515, bge_loss: 0.7014, tse_loss: 0.6601, main_loss: 0.7806, loss_ccl: 0.8839, loss_rematch: 1.1393, Base Lr: 7.94e-07
+2026-03-21 23:05:41,381 CONQUER.train INFO: Epoch[51] Iteration[400/566], loss: 1.4392, bge_loss: 0.7016, tse_loss: 0.6536, main_loss: 1.7784, loss_ccl: 0.8855, loss_rematch: 0.1252, Base Lr: 7.94e-07
+2026-03-21 23:06:17,825 CONQUER.train INFO: Epoch[51] Iteration[500/566], loss: 1.4299, bge_loss: 0.6987, tse_loss: 0.6510, main_loss: 2.1696, loss_ccl: 0.9283, loss_rematch: 0.0050, Base Lr: 7.94e-07
+2026-03-21 23:06:40,838 CONQUER.train INFO: Epoch 51 done. Time per batch: 0.713[s] Speed: 89.7[samples/s]
+2026-03-21 23:06:40,839 CONQUER.train INFO: Validation Results - Epoch: 51
+2026-03-21 23:07:16,934 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.61 | 93.96 | 96.49 | 84.20 | 84.20 | 267.06116 |
+|     i2t     | 88.17 | 98.42 | 99.41 | 78.78 | 58.33 | 285.99606 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 23:07:25,933 CONQUER.train INFO: compute loss batch 0
+2026-03-21 23:08:05,436 CONQUER.train INFO: compute loss batch 100
+2026-03-21 23:08:47,818 CONQUER.train INFO: compute loss batch 200
+2026-03-21 23:09:26,225 CONQUER.train INFO: compute loss batch 300
+2026-03-21 23:10:06,443 CONQUER.train INFO: compute loss batch 400
+2026-03-21 23:10:18,573 CONQUER.train INFO: compute loss batch 500
+2026-03-21 23:10:24,187 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 23:11:08,875 CONQUER.train INFO: Epoch[52] Iteration[100/566], loss: 1.4129, bge_loss: 0.6932, tse_loss: 0.6289, main_loss: 1.2299, loss_ccl: 0.9689, loss_rematch: 0.0000, Base Lr: 6.46e-07
+2026-03-21 23:11:45,741 CONQUER.train INFO: Epoch[52] Iteration[200/566], loss: 1.3814, bge_loss: 0.6765, tse_loss: 0.6108, main_loss: 2.5238, loss_ccl: 0.8995, loss_rematch: 0.0162, Base Lr: 6.46e-07
+2026-03-21 23:12:22,666 CONQUER.train INFO: Epoch[52] Iteration[300/566], loss: 1.4059, bge_loss: 0.6879, tse_loss: 0.6283, main_loss: 1.0095, loss_ccl: 0.9698, loss_rematch: 0.9197, Base Lr: 6.46e-07
+2026-03-21 23:12:59,676 CONQUER.train INFO: Epoch[52] Iteration[400/566], loss: 1.3953, bge_loss: 0.6804, tse_loss: 0.6297, main_loss: 1.0097, loss_ccl: 0.9131, loss_rematch: 0.3090, Base Lr: 6.46e-07
+2026-03-21 23:13:36,133 CONQUER.train INFO: Epoch[52] Iteration[500/566], loss: 1.3907, bge_loss: 0.6783, tse_loss: 0.6265, main_loss: 1.9852, loss_ccl: 0.9632, loss_rematch: 0.0024, Base Lr: 6.46e-07
+2026-03-21 23:13:59,063 CONQUER.train INFO: Epoch 52 done. Time per batch: 0.710[s] Speed: 90.1[samples/s]
+2026-03-21 23:13:59,064 CONQUER.train INFO: Validation Results - Epoch: 52
+2026-03-21 23:14:33,637 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.51 | 93.96 | 96.53 | 84.15 | 84.15 | 267.00198 |
+|     i2t     | 88.17 | 98.42 | 99.41 | 78.86 | 58.50 | 285.99606 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 23:14:41,924 CONQUER.train INFO: compute loss batch 0
+2026-03-21 23:15:22,237 CONQUER.train INFO: compute loss batch 100
+2026-03-21 23:16:00,437 CONQUER.train INFO: compute loss batch 200
+2026-03-21 23:16:40,240 CONQUER.train INFO: compute loss batch 300
+2026-03-21 23:17:19,425 CONQUER.train INFO: compute loss batch 400
+2026-03-21 23:17:36,929 CONQUER.train INFO: compute loss batch 500
+2026-03-21 23:17:42,644 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 23:18:27,732 CONQUER.train INFO: Epoch[53] Iteration[100/566], loss: 1.4262, bge_loss: 0.7085, tse_loss: 0.6395, main_loss: 1.3322, loss_ccl: 0.9752, loss_rematch: 0.1605, Base Lr: 5.13e-07
+2026-03-21 23:19:05,566 CONQUER.train INFO: Epoch[53] Iteration[200/566], loss: 1.4003, bge_loss: 0.6955, tse_loss: 0.6265, main_loss: 0.4299, loss_ccl: 0.8986, loss_rematch: 0.8830, Base Lr: 5.13e-07
+2026-03-21 23:19:42,121 CONQUER.train INFO: Epoch[53] Iteration[300/566], loss: 1.3916, bge_loss: 0.6915, tse_loss: 0.6240, main_loss: 1.5828, loss_ccl: 0.9677, loss_rematch: 0.7295, Base Lr: 5.13e-07
+2026-03-21 23:20:18,619 CONQUER.train INFO: Epoch[53] Iteration[400/566], loss: 1.3980, bge_loss: 0.6984, tse_loss: 0.6237, main_loss: 0.9466, loss_ccl: 0.9268, loss_rematch: 0.0207, Base Lr: 5.13e-07
+2026-03-21 23:20:55,121 CONQUER.train INFO: Epoch[53] Iteration[500/566], loss: 1.4160, bge_loss: 0.7031, tse_loss: 0.6375, main_loss: 1.1024, loss_ccl: 0.8855, loss_rematch: 0.2952, Base Lr: 5.13e-07
+2026-03-21 23:21:17,677 CONQUER.train INFO: Epoch 53 done. Time per batch: 0.714[s] Speed: 89.7[samples/s]
+2026-03-21 23:21:17,678 CONQUER.train INFO: Validation Results - Epoch: 53
+2026-03-21 23:21:53,039 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.55 | 94.02 | 96.59 | 84.19 | 84.19 | 267.15976 |
+|     i2t     | 88.36 | 98.52 | 99.41 | 78.89 | 58.52 | 286.29193 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 23:22:01,530 CONQUER.train INFO: compute loss batch 0
+2026-03-21 23:22:43,033 CONQUER.train INFO: compute loss batch 100
+2026-03-21 23:23:21,233 CONQUER.train INFO: compute loss batch 200
+2026-03-21 23:24:02,419 CONQUER.train INFO: compute loss batch 300
+2026-03-21 23:24:41,338 CONQUER.train INFO: compute loss batch 400
+2026-03-21 23:24:56,178 CONQUER.train INFO: compute loss batch 500
+2026-03-21 23:25:01,929 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 23:25:46,761 CONQUER.train INFO: Epoch[54] Iteration[100/566], loss: 1.5495, bge_loss: 0.7712, tse_loss: 0.6874, main_loss: 0.1689, loss_ccl: 0.8538, loss_rematch: 0.0000, Base Lr: 3.94e-07
+2026-03-21 23:26:23,877 CONQUER.train INFO: Epoch[54] Iteration[200/566], loss: 1.5087, bge_loss: 0.7530, tse_loss: 0.6773, main_loss: 2.0055, loss_ccl: 0.9094, loss_rematch: 0.0009, Base Lr: 3.94e-07
+2026-03-21 23:27:00,874 CONQUER.train INFO: Epoch[54] Iteration[300/566], loss: 1.4925, bge_loss: 0.7469, tse_loss: 0.6672, main_loss: 1.4989, loss_ccl: 0.9255, loss_rematch: 0.3114, Base Lr: 3.94e-07
+2026-03-21 23:27:37,741 CONQUER.train INFO: Epoch[54] Iteration[400/566], loss: 1.4804, bge_loss: 0.7472, tse_loss: 0.6594, main_loss: 2.3646, loss_ccl: 0.9794, loss_rematch: 0.1580, Base Lr: 3.94e-07
+2026-03-21 23:28:14,786 CONQUER.train INFO: Epoch[54] Iteration[500/566], loss: 1.4573, bge_loss: 0.7306, tse_loss: 0.6548, main_loss: 2.6779, loss_ccl: 0.9357, loss_rematch: 0.3086, Base Lr: 3.94e-07
+2026-03-21 23:28:37,450 CONQUER.train INFO: Epoch 54 done. Time per batch: 0.714[s] Speed: 89.6[samples/s]
+2026-03-21 23:28:37,451 CONQUER.train INFO: Validation Results - Epoch: 54
+2026-03-21 23:29:14,037 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.51 | 94.00 | 96.59 | 84.19 | 84.19 |  267.1006 |
+|     i2t     | 88.56 | 98.42 | 99.41 | 78.91 | 58.41 | 286.39053 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 23:29:23,721 CONQUER.train INFO: compute loss batch 0
+2026-03-21 23:30:06,535 CONQUER.train INFO: compute loss batch 100
+2026-03-21 23:30:46,235 CONQUER.train INFO: compute loss batch 200
+2026-03-21 23:31:25,733 CONQUER.train INFO: compute loss batch 300
+2026-03-21 23:32:05,643 CONQUER.train INFO: compute loss batch 400
+2026-03-21 23:32:15,331 CONQUER.train INFO: compute loss batch 500
+2026-03-21 23:32:21,007 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 23:33:05,683 CONQUER.train INFO: Epoch[55] Iteration[100/566], loss: 1.3678, bge_loss: 0.6753, tse_loss: 0.6135, main_loss: 0.3726, loss_ccl: 0.9371, loss_rematch: 0.2611, Base Lr: 2.91e-07
+2026-03-21 23:33:42,627 CONQUER.train INFO: Epoch[55] Iteration[200/566], loss: 1.3914, bge_loss: 0.6788, tse_loss: 0.6224, main_loss: 1.3186, loss_ccl: 0.9004, loss_rematch: 0.2212, Base Lr: 2.91e-07
+2026-03-21 23:34:19,471 CONQUER.train INFO: Epoch[55] Iteration[300/566], loss: 1.3732, bge_loss: 0.6693, tse_loss: 0.6177, main_loss: 3.1773, loss_ccl: 1.0078, loss_rematch: 0.5052, Base Lr: 2.91e-07
+2026-03-21 23:34:56,040 CONQUER.train INFO: Epoch[55] Iteration[400/566], loss: 1.3687, bge_loss: 0.6695, tse_loss: 0.6180, main_loss: 0.8879, loss_ccl: 0.8960, loss_rematch: 0.0042, Base Lr: 2.91e-07
+2026-03-21 23:35:32,375 CONQUER.train INFO: Epoch[55] Iteration[500/566], loss: 1.3675, bge_loss: 0.6684, tse_loss: 0.6176, main_loss: 1.0513, loss_ccl: 0.8977, loss_rematch: 0.3100, Base Lr: 2.91e-07
+2026-03-21 23:35:55,164 CONQUER.train INFO: Epoch 55 done. Time per batch: 0.708[s] Speed: 90.3[samples/s]
+2026-03-21 23:35:55,164 CONQUER.train INFO: Validation Results - Epoch: 55
+2026-03-21 23:36:30,539 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.63 | 94.00 | 96.61 | 84.24 | 84.24 | 267.23865 |
+|     i2t     | 88.76 | 98.42 | 99.41 | 78.95 | 58.42 | 286.58777 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 23:36:39,827 CONQUER.train INFO: compute loss batch 0
+2026-03-21 23:37:19,931 CONQUER.train INFO: compute loss batch 100
+2026-03-21 23:38:02,037 CONQUER.train INFO: compute loss batch 200
+2026-03-21 23:38:45,730 CONQUER.train INFO: compute loss batch 300
+2026-03-21 23:39:29,930 CONQUER.train INFO: compute loss batch 400
+2026-03-21 23:39:46,229 CONQUER.train INFO: compute loss batch 500
+2026-03-21 23:39:52,635 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 23:40:43,265 CONQUER.train INFO: Epoch[56] Iteration[100/566], loss: 1.3582, bge_loss: 0.6598, tse_loss: 0.5952, main_loss: 0.4658, loss_ccl: 0.9200, loss_rematch: 0.0182, Base Lr: 2.03e-07
+2026-03-21 23:41:25,655 CONQUER.train INFO: Epoch[56] Iteration[200/566], loss: 1.4103, bge_loss: 0.6789, tse_loss: 0.6319, main_loss: 0.5165, loss_ccl: 0.7963, loss_rematch: 0.0457, Base Lr: 2.03e-07
+2026-03-21 23:42:07,833 CONQUER.train INFO: Epoch[56] Iteration[300/566], loss: 1.3727, bge_loss: 0.6675, tse_loss: 0.6166, main_loss: 1.1120, loss_ccl: 0.9689, loss_rematch: 0.2437, Base Lr: 2.03e-07
+2026-03-21 23:42:49,819 CONQUER.train INFO: Epoch[56] Iteration[400/566], loss: 1.3866, bge_loss: 0.6792, tse_loss: 0.6241, main_loss: 1.0231, loss_ccl: 0.9062, loss_rematch: 0.0000, Base Lr: 2.03e-07
+2026-03-21 23:43:31,584 CONQUER.train INFO: Epoch[56] Iteration[500/566], loss: 1.3661, bge_loss: 0.6675, tse_loss: 0.6128, main_loss: 1.2703, loss_ccl: 0.9444, loss_rematch: 0.0000, Base Lr: 2.03e-07
+2026-03-21 23:43:57,784 CONQUER.train INFO: Epoch 56 done. Time per batch: 0.790[s] Speed: 81.0[samples/s]
+2026-03-21 23:43:57,785 CONQUER.train INFO: Validation Results - Epoch: 56
+2026-03-21 23:44:36,333 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.61 | 94.04 | 96.63 | 84.23 | 84.23 |  267.2781 |
+|     i2t     | 88.56 | 98.32 | 99.41 | 78.93 | 58.45 | 286.29193 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 23:44:46,637 CONQUER.train INFO: compute loss batch 0
+2026-03-21 23:45:30,017 CONQUER.train INFO: compute loss batch 100
+2026-03-21 23:46:12,126 CONQUER.train INFO: compute loss batch 200
+2026-03-21 23:46:51,737 CONQUER.train INFO: compute loss batch 300
+2026-03-21 23:47:30,836 CONQUER.train INFO: compute loss batch 400
+2026-03-21 23:47:47,036 CONQUER.train INFO: compute loss batch 500
+2026-03-21 23:47:52,649 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 23:48:38,230 CONQUER.train INFO: Epoch[57] Iteration[100/566], loss: 1.4946, bge_loss: 0.7269, tse_loss: 0.6746, main_loss: 0.5546, loss_ccl: 0.8750, loss_rematch: 0.1802, Base Lr: 1.30e-07
+2026-03-21 23:49:15,239 CONQUER.train INFO: Epoch[57] Iteration[200/566], loss: 1.4455, bge_loss: 0.7072, tse_loss: 0.6497, main_loss: 0.7829, loss_ccl: 0.8658, loss_rematch: 0.0685, Base Lr: 1.30e-07
+2026-03-21 23:49:51,826 CONQUER.train INFO: Epoch[57] Iteration[300/566], loss: 1.4154, bge_loss: 0.6919, tse_loss: 0.6340, main_loss: 0.7139, loss_ccl: 0.9490, loss_rematch: 0.6741, Base Lr: 1.30e-07
+2026-03-21 23:50:28,525 CONQUER.train INFO: Epoch[57] Iteration[400/566], loss: 1.3898, bge_loss: 0.6807, tse_loss: 0.6208, main_loss: 2.1538, loss_ccl: 0.9640, loss_rematch: 0.1185, Base Lr: 1.30e-07
+2026-03-21 23:51:05,033 CONQUER.train INFO: Epoch[57] Iteration[500/566], loss: 1.3877, bge_loss: 0.6779, tse_loss: 0.6196, main_loss: 0.9216, loss_ccl: 0.9350, loss_rematch: 1.4347, Base Lr: 1.30e-07
+2026-03-21 23:51:28,038 CONQUER.train INFO: Epoch 57 done. Time per batch: 0.727[s] Speed: 88.0[samples/s]
+2026-03-21 23:51:28,039 CONQUER.train INFO: Validation Results - Epoch: 57
+2026-03-21 23:52:02,136 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.63 | 94.02 | 96.61 | 84.22 | 84.22 | 267.25836 |
+|     i2t     | 88.56 | 98.32 | 99.41 | 78.90 | 58.41 | 286.29193 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 23:52:10,537 CONQUER.train INFO: compute loss batch 0
+2026-03-21 23:52:51,433 CONQUER.train INFO: compute loss batch 100
+2026-03-21 23:53:30,433 CONQUER.train INFO: compute loss batch 200
+2026-03-21 23:54:09,729 CONQUER.train INFO: compute loss batch 300
+2026-03-21 23:54:49,626 CONQUER.train INFO: compute loss batch 400
+2026-03-21 23:55:08,923 CONQUER.train INFO: compute loss batch 500
+2026-03-21 23:55:14,565 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-21 23:55:59,463 CONQUER.train INFO: Epoch[58] Iteration[100/566], loss: 1.3848, bge_loss: 0.6699, tse_loss: 0.6360, main_loss: 0.7390, loss_ccl: 0.9184, loss_rematch: 0.0134, Base Lr: 7.32e-08
+2026-03-21 23:56:36,333 CONQUER.train INFO: Epoch[58] Iteration[200/566], loss: 1.4621, bge_loss: 0.7112, tse_loss: 0.6654, main_loss: 2.4118, loss_ccl: 0.9610, loss_rematch: 0.0000, Base Lr: 7.32e-08
+2026-03-21 23:57:13,219 CONQUER.train INFO: Epoch[58] Iteration[300/566], loss: 1.4398, bge_loss: 0.7036, tse_loss: 0.6537, main_loss: 2.8239, loss_ccl: 1.0184, loss_rematch: 1.1016, Base Lr: 7.32e-08
+2026-03-21 23:57:50,030 CONQUER.train INFO: Epoch[58] Iteration[400/566], loss: 1.4203, bge_loss: 0.6960, tse_loss: 0.6454, main_loss: 2.0906, loss_ccl: 0.9248, loss_rematch: 0.0118, Base Lr: 7.32e-08
+2026-03-21 23:58:26,524 CONQUER.train INFO: Epoch[58] Iteration[500/566], loss: 1.3948, bge_loss: 0.6886, tse_loss: 0.6297, main_loss: 0.7289, loss_ccl: 0.9343, loss_rematch: 0.1019, Base Lr: 7.32e-08
+2026-03-21 23:58:49,390 CONQUER.train INFO: Epoch 58 done. Time per batch: 0.719[s] Speed: 89.0[samples/s]
+2026-03-21 23:58:49,390 CONQUER.train INFO: Validation Results - Epoch: 58
+2026-03-21 23:59:24,947 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.53 | 94.00 | 96.63 | 84.18 | 84.18 | 267.15976 |
+|     i2t     | 88.66 | 98.32 | 99.41 | 78.88 | 58.38 | 286.39053 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-21 23:59:34,026 CONQUER.train INFO: compute loss batch 0
+2026-03-22 00:00:15,633 CONQUER.train INFO: compute loss batch 100
+2026-03-22 00:00:55,738 CONQUER.train INFO: compute loss batch 200
+2026-03-22 00:01:40,241 CONQUER.train INFO: compute loss batch 300
+2026-03-22 00:02:19,035 CONQUER.train INFO: compute loss batch 400
+2026-03-22 00:02:28,673 CONQUER.train INFO: compute loss batch 500
+2026-03-22 00:02:34,404 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-22 00:03:19,431 CONQUER.train INFO: Epoch[59] Iteration[100/566], loss: 1.3973, bge_loss: 0.6990, tse_loss: 0.6380, main_loss: 0.6703, loss_ccl: 0.8679, loss_rematch: 0.0603, Base Lr: 3.26e-08
+2026-03-22 00:03:56,370 CONQUER.train INFO: Epoch[59] Iteration[200/566], loss: 1.4554, bge_loss: 0.7151, tse_loss: 0.6635, main_loss: 1.5328, loss_ccl: 0.8494, loss_rematch: 0.1463, Base Lr: 3.26e-08
+2026-03-22 00:04:33,224 CONQUER.train INFO: Epoch[59] Iteration[300/566], loss: 1.4295, bge_loss: 0.7041, tse_loss: 0.6476, main_loss: 1.2549, loss_ccl: 0.9523, loss_rematch: 0.6816, Base Lr: 3.26e-08
+2026-03-22 00:05:09,822 CONQUER.train INFO: Epoch[59] Iteration[400/566], loss: 1.4115, bge_loss: 0.6985, tse_loss: 0.6391, main_loss: 1.4142, loss_ccl: 0.9511, loss_rematch: 0.1114, Base Lr: 3.26e-08
+2026-03-22 00:05:46,371 CONQUER.train INFO: Epoch[59] Iteration[500/566], loss: 1.4123, bge_loss: 0.6995, tse_loss: 0.6377, main_loss: 0.7986, loss_ccl: 0.8499, loss_rematch: 0.0758, Base Lr: 3.26e-08
+2026-03-22 00:06:09,286 CONQUER.train INFO: Epoch 59 done. Time per batch: 0.714[s] Speed: 89.6[samples/s]
+2026-03-22 00:06:09,287 CONQUER.train INFO: Validation Results - Epoch: 59
+2026-03-22 00:06:44,450 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.57 | 93.98 | 96.61 | 84.21 | 84.21 |  267.1598 |
+|     i2t     | 88.76 | 98.32 | 99.41 | 78.94 | 58.45 | 286.48917 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-22 00:06:54,021 CONQUER.train INFO: compute loss batch 0
+2026-03-22 00:07:35,321 CONQUER.train INFO: compute loss batch 100
+2026-03-22 00:08:13,439 CONQUER.train INFO: compute loss batch 200
+2026-03-22 00:08:54,733 CONQUER.train INFO: compute loss batch 300
+2026-03-22 00:09:31,432 CONQUER.train INFO: compute loss batch 400
+2026-03-22 00:09:48,037 CONQUER.train INFO: compute loss batch 500
+2026-03-22 00:09:53,780 CONQUER.train INFO: 
+Fitting GMM ...
+2026-03-22 00:10:39,038 CONQUER.train INFO: Epoch[60] Iteration[100/566], loss: 1.3773, bge_loss: 0.6834, tse_loss: 0.6241, main_loss: 2.3626, loss_ccl: 0.9255, loss_rematch: 0.0107, Base Lr: 8.15e-09
+2026-03-22 00:11:16,067 CONQUER.train INFO: Epoch[60] Iteration[200/566], loss: 1.4379, bge_loss: 0.7063, tse_loss: 0.6437, main_loss: 0.9263, loss_ccl: 0.8884, loss_rematch: 0.0837, Base Lr: 8.15e-09
+2026-03-22 00:11:52,978 CONQUER.train INFO: Epoch[60] Iteration[300/566], loss: 1.4591, bge_loss: 0.7197, tse_loss: 0.6516, main_loss: 1.0804, loss_ccl: 0.9065, loss_rematch: 0.4740, Base Lr: 8.15e-09
+2026-03-22 00:12:30,071 CONQUER.train INFO: Epoch[60] Iteration[400/566], loss: 1.4447, bge_loss: 0.7179, tse_loss: 0.6454, main_loss: 1.0094, loss_ccl: 0.8849, loss_rematch: 0.0000, Base Lr: 8.15e-09
+2026-03-22 00:13:06,778 CONQUER.train INFO: Epoch[60] Iteration[500/566], loss: 1.4319, bge_loss: 0.7149, tse_loss: 0.6412, main_loss: 1.9978, loss_ccl: 0.9297, loss_rematch: 0.1223, Base Lr: 8.15e-09
+2026-03-22 00:13:29,471 CONQUER.train INFO: Epoch 60 done. Time per batch: 0.715[s] Speed: 89.5[samples/s]
+2026-03-22 00:13:29,472 CONQUER.train INFO: Validation Results - Epoch: 60
+2026-03-22 00:13:39,303 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+-----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |    rSum   |
++-------------+-------+-------+-------+-------+-------+-----------+
+| CONQUER-t2i | 76.61 | 94.00 | 96.63 | 84.21 | 84.21 | 267.23868 |
+|     i2t     | 88.46 | 98.32 | 99.41 | 78.91 | 58.44 |  286.1933 |
++-------------+-------+-------+-------+-------+-------+-----------+
+2026-03-22 00:13:39,336 CONQUER.train INFO: best R1: 76.82445526123047 at epoch 47
+2026-03-22 00:13:41,845 CONQUER INFO: ===================>start test
+2026-03-22 00:13:43,389 CONQUER.dataset INFO: => Flickr30k Images and Captions are loaded
+2026-03-22 00:13:43,389 CONQUER.dataset INFO: Flickr30k Dataset statistics:
+2026-03-22 00:13:43,389 CONQUER.dataset INFO: 
++--------+-------+--------+----------+
+| subset |  ids  | images | captions |
++--------+-------+--------+----------+
+| train  | 29000 | 29000  |  145000  |
+|  test  |  1014 |  1014  |   5070   |
+|  val   |  1014 |  1014  |   5070   |
++--------+-------+--------+----------+
+2026-03-22 00:13:47,598 CONQUER.test INFO: Enter inferencing
+2026-03-22 00:13:59,310 CONQUER.eval INFO: 
++-------------+-------+-------+-------+-------+-------+----------+
+|     task    |   R1  |   R5  |  R10  |  mAP  |  mINP |   rSum   |
++-------------+-------+-------+-------+-------+-------+----------+
+| CONQUER-t2i | 76.80 | 93.93 | 96.65 | 84.34 | 84.34 | 267.3767 |
++-------------+-------+-------+-------+-------+-------+----------+
